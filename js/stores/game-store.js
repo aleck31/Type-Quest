@@ -471,9 +471,8 @@ class GameStore extends Utils.EventEmitter {
                     // 将当前组添加到chunks
                     if (currentGroup.chars.length > 0) {
                         const cssClass = 'char-' + currentGroup.type;
-                        const displayText = currentGroup.chars.join('')
-                            .replace(/ /g, '&nbsp;')
-                            .replace(/\n/g, '<br>');
+                        // 保留普通空格（.text-content 是 pre-wrap）：&nbsp; 不能折行，会逼浏览器在单词中间断行
+                        const displayText = currentGroup.chars.join('').replace(/\n/g, '<br>');
                         chunks.push(`<span class="${cssClass}">${displayText}</span>`);
                     }
                     
@@ -492,9 +491,7 @@ class GameStore extends Utils.EventEmitter {
             // 添加最后一组
             if (currentGroup.chars.length > 0) {
                 const cssClass = 'char-' + currentGroup.type;
-                const displayText = currentGroup.chars.join('')
-                    .replace(/ /g, '&nbsp;')
-                    .replace(/\n/g, '<br>');
+                const displayText = currentGroup.chars.join('').replace(/\n/g, '<br>');
                 chunks.push(`<span class="${cssClass}">${displayText}</span>`);
             }
             
@@ -547,7 +544,7 @@ class GameStore extends Utils.EventEmitter {
                 }
                 
                 // 处理特殊字符显示
-                const displayChar = char === ' ' ? '&nbsp;' : char === '\n' ? '<br>' : char;
+                const displayChar = char === '\n' ? '<br>' : char;
                 highlightedHTML += `<span class="${cssClass}">${displayChar}</span>`;
             }
             
