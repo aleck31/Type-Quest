@@ -39,7 +39,8 @@ const RacingTrack = {
                     { id: 'fast', name: '跑车', icon: '🏎️', baseWpm: 55, color: '#ff6347' }
                 ]
             },
-            gameplay: { wpmToSpeedFactor: 1.5, overtakeBonus: 50, winBonus: 200, baseScore: 10 }
+            // wpmToSpeedFactor 要让最快的 AI 在各难度时限内冲线（2.2 时中等约 50/60 秒），否则比赛总是计时结束、无车到终点
+            gameplay: { wpmToSpeedFactor: 2.2, overtakeBonus: 50, winBonus: 200, baseScore: 10 }
         };
 
         // 配置数据

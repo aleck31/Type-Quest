@@ -51,7 +51,7 @@
     ]
   },
   "gameplay": {
-    "wpmToSpeedFactor": 1.5,
+    "wpmToSpeedFactor": 2.2,
     "overtakeBonus": 50,
     "winBonus": 200,
     "baseScore": 10
