@@ -1,61 +1,38 @@
-# 键盘打字竞速游戏
+# TypeQuest · 打字大冒险
 
-一款现代化的Web键盘打字练习游戏，支持多种游戏模式。
+给孩子的网页打字练习游戏：四种玩法练速度和准确率，成绩进排行榜。
 
-## 🎮 游戏特性
+## 玩法
 
-- 🎯 **四种游戏模式**（经典模式、单词模式、赛车追逐、植物防御）
-- 📊 **实时统计显示**（WPM、CPM、准确率等）
-- 🎵 **音频系统**（背景音乐和音效）
-- 🎨 **主题切换**（暗色/亮色主题）
-- 📱 **响应式设计**（支持移动端）
-- 🏆 **成就系统**（排行榜和历史记录）
+- 📝 **经典模式**：打完一段短文，看速度（WPM）和准确率
+- 📚 **单词模式**：限时内打尽量多的单词
+- 🏎️ **赛车追逐**：打字驱动赛车，和三辆 AI 车比谁先冲线
+- 🌱 **植物防御**：打出僵尸身上的单词，让植物炮手击退它们
 
-## 🚀 快速开始
+每局结束有结算面板；右上角 🏆 打开排行榜，按模式查看前 10 名。五套主题（复古街机、星际探险、海底世界、漫画超英、糖果），带音效和背景音乐。手机和平板可以用软键盘打字。
 
-### 环境要求
-- Python 3.11+
-- 现代浏览器
-- [uv](https://docs.astral.sh/uv/) (推荐)
+## 快速开始
 
-### 安装和启动
-
-1. **克隆项目**
-   ```bash
-   git clone <repository-url>
-   cd keyboard-game
-   ```
-
-2. **一键启动**
-   ```bash
-   ./start.sh
-   ```
-
-3. **访问游戏**
-   ```
-   http://localhost:8000
-   ```
-
-## 🏗️ 技术架构
-
-- **前端**: Vue.js 3 + Vanilla JavaScript
-- **后端**: FastAPI + Python
-- **存储**: JSON 文件
-- **工具**: uv 包管理器
-
-## 🔧 开发
+需要 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。
 
 ```bash
-# 开发模式
-uv run uvicorn main:app --reload
-
-# 运行测试
-uv run tests/test_api.py
-
-# API文档
-http://localhost:8000/docs
+git clone https://github.com/aleck31/keyboard-game
+cd keyboard-game
+./run.sh
 ```
 
-## 📄 许可证
+打开 http://localhost:8000 。服务器默认只允许本机访问；要让同一局域网的手机或平板来玩，用 `HOST=0.0.0.0 ./run.sh` 启动，再用电脑的局域网 IP 访问。
+
+## 开发
+
+```bash
+uv run uvicorn main:app --reload     # 开发服务器（http://localhost:8000，API 文档在 /docs）
+uv run tests/test_api.py             # 后端 API 测试
+uv run tests/test_frontend.py        # 浏览器冒烟测试（需要 Chrome）
+```
+
+前端是 Vue 3（CDN 引入）加原生 JavaScript，无需构建；后端是 FastAPI，配置和练习内容在 `data/`，成绩写入 `userdata/`。部署见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)，版本记录见 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
+
+## 许可证
 
 MIT License

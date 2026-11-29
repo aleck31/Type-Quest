@@ -1,6 +1,6 @@
 [project]
 name = "keyboard-game"
-version = "2.4.0"
+version = "2.4.1"
 description = "TypeQuest · 打字大冒险"
 requires-python = ">=3.11"
 dependencies = [
