@@ -64,6 +64,14 @@
         justify-content: center;
     }
 
+    /* 三个游戏按钮在窄屏平分一行：按 120px 最小宽度会比容器宽 */
+    .game-buttons .btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
     /* 页头图标按钮不套用移动端按钮的 100px 最小宽度，否则 4 个按钮会撑出屏幕 */
     .header-controls .btn-icon {
         width: auto;
