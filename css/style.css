@@ -341,19 +341,18 @@ body::before {
     color: var(--text-color);
 }
 
-/* 文本状态样式 - 性能优化版本 */
+/* 文本状态样式：高亮只改颜色，不加内边距/边框。字符按状态分组成 span，
+   盒子尺寸一变，光标前进时分组边界两侧的字母就会左右跳动 */
 .char-correct {
     background-color: #22c55e;
     color: white;
     border-radius: 3px;
-    padding: 1px 2px;
 }
 
 .char-incorrect {
     background-color: #ef4444;
     color: white;
     border-radius: 3px;
-    padding: 1px 2px;
     position: relative;
 }
 
@@ -372,8 +371,7 @@ body::before {
     background-color: #3b82f6;
     color: white;
     border-radius: 3px;
-    padding: 1px 2px;
-    border: 2px solid #1d4ed8;
+    box-shadow: 0 0 0 2px #1d4ed8; /* 描边不占排版空间 */
     animation: blink 1s infinite;
     position: relative;
 }
@@ -395,7 +393,6 @@ body::before {
     color: var(--text-color);
     opacity: 0.7;
     background-color: transparent;
-    padding: 1px 2px;
 }
 
 @keyframes blink {
