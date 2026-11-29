@@ -95,11 +95,6 @@ class ErrorHandler {
             this.showErrorToUser(error);
         }
         
-        // 上报错误（生产环境）
-        if (!this.isDebugMode) {
-            this.reportError(error);
-        }
-        
         // 触发错误事件
         if (window.gameStore) {
             window.gameStore.emit('error', error);
@@ -230,31 +225,6 @@ class ErrorHandler {
                 notification.remove();
             }
         }, 5000);
-    }
-    
-    /**
-     * 上报错误到服务器
-     */
-    async reportError(error) {
-        try {
-            await fetch('/api/errors', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    message: error.message,
-                    code: error.code,
-                    context: error.context,
-                    timestamp: error.timestamp,
-                    userAgent: navigator.userAgent,
-                    url: window.location.href
-                })
-            });
-        } catch (e) {
-            // 忽略上报失败
-            console.warn('Failed to report error:', e);
-        }
     }
     
     /**
