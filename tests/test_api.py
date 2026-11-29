@@ -176,6 +176,11 @@ class TestAPI:
         data = response.json()
         assert data["status"] == "success"
         assert isinstance(data["data"], list)
+
+        # 按模式筛选：前面已存一条 classic，再存一条更快的 words，classic 榜里不应出现
+        self.client.post("/api/stats", json={"wpm": 99, "accuracy": 90, "time_taken": 60, "errors": 1, "mode": "words"})
+        classic = self.client.get("/api/leaderboard", params={"mode": "classic"}).json()["data"]
+        assert classic and all(s["mode"] == "classic" for s in classic)
         print("✅ 获取排行榜测试通过")
     
     def test_get_analytics(self):

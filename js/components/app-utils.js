@@ -193,6 +193,97 @@ const AppUtils = {
             }
         };
         
+        // 排行榜：打字类模式按 WPM 排序，植物防御按分数排序
+        let leaderboardMode = 'classic';
+        const difficultyNames = { easy: '简单', medium: '中等', hard: '困难' };
+
+        const formatRecordDate = (iso) => {
+            const d = new Date(iso);
+            if (isNaN(d)) return '';
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        };
+
+        const createSpan = (className, text) => {
+            const span = document.createElement('span');
+            if (className) span.className = className;
+            span.textContent = text;
+            return span;
+        };
+
+        const buildLeaderboardRow = (record, index, mode) => {
+            const item = document.createElement('div');
+            item.className = 'leaderboard-item';
+            const isDefense = mode === 'defense';
+            const main = isDefense ? `${record.score} 分` : `${Math.round(record.wpm)} WPM`;
+            const detail = isDefense
+                ? `${difficultyNames[record.difficulty] || record.difficulty} · ${record.victory ? '胜利' : `第${record.wave}波失败`}`
+                : `准确率 ${Number(record.accuracy).toFixed(1)}%`;
+            const stats = document.createElement('div');
+            stats.className = 'leaderboard-stats';
+            stats.append(createSpan('', detail), createSpan('', formatRecordDate(record.timestamp)));
+            item.append(
+                createSpan('leaderboard-rank', ['🥇', '🥈', '🥉'][index] || String(index + 1)),
+                createSpan('leaderboard-main', main),
+                stats
+            );
+            return item;
+        };
+
+        const showLeaderboardMessage = (list, text) => {
+            const message = document.createElement('div');
+            message.className = 'leaderboard-empty';
+            message.textContent = text;
+            list.replaceChildren(message);
+        };
+
+        const loadLeaderboard = async (mode) => {
+            leaderboardMode = mode;
+            document.querySelectorAll('#leaderboardTabs .leaderboard-tab').forEach((tab) => {
+                tab.classList.toggle('active', tab.dataset.mode === mode);
+            });
+            const list = document.getElementById('leaderboardList');
+            if (!list) return;
+            showLeaderboardMessage(list, '加载中…');
+            try {
+                const response = mode === 'defense'
+                    ? await window.apiClient.getDefenseLeaderboard()
+                    : await window.apiClient.getLeaderboard(mode);
+                if (leaderboardMode !== mode) return; // 加载期间已切到别的标签
+                const records = response.data || [];
+                if (records.length === 0) {
+                    showLeaderboardMessage(list, '还没有成绩，快去玩一局吧！');
+                    return;
+                }
+                list.replaceChildren(...records.map((record, i) => buildLeaderboardRow(record, i, mode)));
+            } catch (error) {
+                if (leaderboardMode === mode) {
+                    showLeaderboardMessage(list, '排行榜加载失败，请确认游戏服务器正在运行');
+                }
+            }
+        };
+
+        // 打开排行榜，默认显示当前游戏模式的榜单
+        const openLeaderboard = () => {
+            const leaderboardModal = document.getElementById('leaderboardModal');
+            if (!leaderboardModal) return;
+            leaderboardModal.classList.remove('hidden');
+            loadLeaderboard(window.gameStore?.getState('game').mode || 'classic');
+        };
+
+        const closeLeaderboard = () => {
+            document.getElementById('leaderboardModal')?.classList.add('hidden');
+        };
+
+        const handleLeaderboardTabClick = (e) => {
+            const tab = e.target.closest('.leaderboard-tab');
+            if (tab) loadLeaderboard(tab.dataset.mode);
+        };
+
+        const handleLeaderboardBackdropClick = (e) => {
+            if (e.target.id === 'leaderboardModal') closeLeaderboard();
+        };
+
         // 加载当前设置到模态框
         const loadCurrentSettings = () => {
             const settings = Utils.Storage.get('gameSettings', {
@@ -357,6 +448,11 @@ const AppUtils = {
                     closeSettings();
                     e.preventDefault();
                 }
+                const leaderboardModal = document.getElementById('leaderboardModal');
+                if (leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
+                    closeLeaderboard();
+                    e.preventDefault();
+                }
             }
             
             // 防止某些快捷键的默认行为
@@ -519,6 +615,13 @@ const AppUtils = {
                 });
             }
             
+            // 排行榜：右上角按钮、结算面板（经 gameStore 事件）都可打开
+            document.getElementById('leaderboardBtn')?.addEventListener('click', openLeaderboard);
+            document.getElementById('closeLeaderboard')?.addEventListener('click', closeLeaderboard);
+            document.getElementById('leaderboardTabs')?.addEventListener('click', handleLeaderboardTabClick);
+            document.getElementById('leaderboardModal')?.addEventListener('click', handleLeaderboardBackdropClick);
+            window.gameStore?.on('openLeaderboard', openLeaderboard);
+
             // 绑定全局事件
             document.addEventListener('keydown', handleKeyboardShortcuts);
 
@@ -556,6 +659,12 @@ const AppUtils = {
                 audioToggleBtn.removeEventListener('click', toggleAudio);
             }
             
+            document.getElementById('leaderboardBtn')?.removeEventListener('click', openLeaderboard);
+            document.getElementById('closeLeaderboard')?.removeEventListener('click', closeLeaderboard);
+            document.getElementById('leaderboardTabs')?.removeEventListener('click', handleLeaderboardTabClick);
+            document.getElementById('leaderboardModal')?.removeEventListener('click', handleLeaderboardBackdropClick);
+            window.gameStore?.off('openLeaderboard', openLeaderboard);
+
             document.removeEventListener('keydown', handleKeyboardShortcuts);
         });
         

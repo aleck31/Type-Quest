@@ -95,9 +95,9 @@ class APIClient {
         return await this.request('/defense/stats');
     }
     
-    // 获取排行榜
-    async getLeaderboard() {
-        return await this.request('/leaderboard');
+    // 获取排行榜（按 WPM），mode 为空时返回全部模式
+    async getLeaderboard(mode = '') {
+        return await this.request(mode ? `/leaderboard?mode=${encodeURIComponent(mode)}` : '/leaderboard');
     }
     
     // 获取植物防御排行榜

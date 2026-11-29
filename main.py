@@ -236,10 +236,12 @@ async def get_defense_stats():
         raise HTTPException(status_code=500, detail=f"获取植物防御统计失败: {str(e)}")
 
 @app.get("/api/leaderboard")
-async def get_leaderboard():
-    """获取排行榜"""
+async def get_leaderboard(mode: Optional[str] = None):
+    """获取排行榜（按 WPM），可按游戏模式筛选"""
     try:
         all_stats = load_json_file("userdata/game_stats.json", [])
+        if mode:
+            all_stats = [s for s in all_stats if s.get('mode') == mode]
         leaderboard = sorted(all_stats, key=lambda x: x['wpm'], reverse=True)[:10]
         return {"status": "success", "data": leaderboard}
     except Exception as e:

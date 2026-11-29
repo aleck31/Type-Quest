@@ -36,6 +36,9 @@
 
             <!-- 设置面板 -->
             <div class="header-controls">
+                <button class="btn btn-icon" id="leaderboardBtn" title="排行榜">
+                    🏆
+                </button>
                 <button class="btn btn-icon" id="themeToggle" title="切换主题">
                     🌙
                 </button>
@@ -121,13 +124,17 @@
     <div class="modal hidden" id="leaderboardModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>排行榜</h3>
+                <h3>🏆 排行榜</h3>
                 <button class="modal-close" id="closeLeaderboard">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="leaderboard-list" id="leaderboardList">
-                    <!-- 排行榜内容将通过JavaScript动态生成 -->
+                <div class="leaderboard-tabs" id="leaderboardTabs">
+                    <button class="leaderboard-tab" data-mode="classic">📝 经典模式</button>
+                    <button class="leaderboard-tab" data-mode="words">📚 单词模式</button>
+                    <button class="leaderboard-tab" data-mode="racing">🏎️ 赛车追逐</button>
+                    <button class="leaderboard-tab" data-mode="defense">🌱 植物防御</button>
                 </div>
+                <div class="leaderboard-list" id="leaderboardList"></div>
             </div>
         </div>
     </div>
