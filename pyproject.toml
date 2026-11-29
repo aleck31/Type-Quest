@@ -7,7 +7,11 @@ dependencies = [
     "fastapi>=0.104.0",
     "uvicorn[standard]>=0.24.0",
     "pydantic>=2.0.0",
+]
+
+[dependency-groups]
+# 只用于测试：httpx 供 FastAPI TestClient，selenium 供 tests/test_frontend.py
+dev = [
     "httpx>=0.25.0",
     "selenium>=4.15.0",
-    "requests>=2.31.0",
 ]
