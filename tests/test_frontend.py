@@ -17,6 +17,9 @@ from selenium.webdriver.support import expected_conditions as EC
 import time
 import subprocess
 import threading
+import urllib.request
+
+BASE_URL = "http://127.0.0.1:8001"
 
 class TestFrontend:
     def __init__(self):
@@ -46,19 +49,25 @@ class TestFrontend:
         # 启动服务器
         try:
             project_root = Path(__file__).parent.parent
-            os.chdir(project_root)
-            
-            # 启动服务器进程
+
+            # 用当前解释器启动，确保与测试同一虚拟环境；独立端口避免撞上开发服务器
             self.server_process = subprocess.Popen(
-                ["python", "main.py"],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE
+                [sys.executable, "-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8001"],
+                cwd=project_root,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
             )
-            
-            # 等待服务器启动
-            time.sleep(3)
-            print("✅ 测试服务器启动成功")
-            return True
+
+            # 轮询直到 API 可用
+            for _ in range(50):
+                try:
+                    urllib.request.urlopen(f"{BASE_URL}/api/config", timeout=1)
+                    print("✅ 测试服务器启动成功")
+                    return True
+                except OSError:
+                    time.sleep(0.2)
+            print("❌ 测试服务器未能在 10 秒内就绪")
+            return False
             
         except Exception as e:
             print(f"❌ 服务器启动失败: {e}")
@@ -78,7 +87,7 @@ class TestFrontend:
     def test_page_load(self):
         """测试页面加载"""
         try:
-            self.driver.get("http://localhost:8000")
+            self.driver.get(BASE_URL)
             
             # 等待页面标题加载
             WebDriverWait(self.driver, 10).until(
@@ -86,7 +95,7 @@ class TestFrontend:
             )
             
             title = self.driver.title
-            assert "键盘打字竞速游戏" in title or "Typing Game" in title
+            assert "TypeQuest" in title
             print("✅ 页面加载测试通过")
             return True
             
@@ -103,8 +112,8 @@ class TestFrontend:
             )
             
             # 检查是否有游戏控制元素
-            game_controls = self.driver.find_elements(By.CLASS_NAME, "game-controls")
-            assert len(game_controls) > 0
+            game_buttons = self.driver.find_elements(By.CLASS_NAME, "game-buttons")
+            assert len(game_buttons) > 0
             
             print("✅ Vue 应用初始化测试通过")
             return True
@@ -144,32 +153,16 @@ class TestFrontend:
     def test_basic_game_functionality(self):
         """测试基础游戏功能"""
         try:
-            # 查找开始按钮
-            start_buttons = self.driver.find_elements(By.ID, "startBtn")
-            if not start_buttons:
-                start_buttons = self.driver.find_elements(By.XPATH, "//button[contains(text(), '开始')]")
-            
-            if start_buttons:
-                start_button = start_buttons[0]
-                
-                # 点击开始按钮
-                self.driver.execute_script("arguments[0].click();", start_button)
-                time.sleep(1)
-                
-                # 检查游戏是否开始
-                game_started = self.driver.execute_script(
-                    "return window.gameStore ? window.gameStore.getState('game').isPlaying : false"
-                )
-                
-                if game_started:
-                    print("✅ 基础游戏功能测试通过")
-                    return True
-                else:
-                    print("⚠️ 游戏未能正常启动，但界面正常")
-                    return True
-            else:
-                print("⚠️ 未找到开始按钮，但页面加载正常")
-                return True
+            start_button = self.driver.find_element(By.CSS_SELECTOR, ".game-buttons .btn-primary")
+            self.driver.execute_script("arguments[0].click();", start_button)
+            time.sleep(1)
+
+            game_started = self.driver.execute_script(
+                "return window.gameStore ? window.gameStore.getState('game').isPlaying : false"
+            )
+            assert game_started, "点击开始后游戏未进入进行中状态"
+            print("✅ 基础游戏功能测试通过")
+            return True
                 
         except Exception as e:
             print(f"❌ 基础游戏功能测试失败: {e}")
