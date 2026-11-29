@@ -1,0 +1,64 @@
+{
+  "stars": [
+    [{ "metric": "completed", "min": 1 }],
+    [{ "metric": "accuracy", "min": 90 }],
+    [{ "metric": "accuracy", "min": 97 }]
+  ],
+  "units": [
+    {
+      "id": "home",
+      "name": "基准行",
+      "lessons": [
+        { "id": "lesson-home-01", "title": "定位 F / J", "keys": "fj" },
+        { "id": "lesson-home-02", "title": "中指 D / K", "keys": "dk" },
+        { "id": "lesson-home-03", "title": "无名指 S / L", "keys": "sl" },
+        { "id": "lesson-home-04", "title": "小指 A / ;", "keys": "a;" },
+        { "id": "lesson-home-05", "title": "食指 G / H", "keys": "gh" },
+        { "id": "lesson-home-06", "title": "基准行综合", "keys": "asdfghjkl;", "review": true }
+      ]
+    },
+    {
+      "id": "top",
+      "name": "上排",
+      "lessons": [
+        { "id": "lesson-top-01", "title": "食指 R / U", "keys": "ru" },
+        { "id": "lesson-top-02", "title": "中指 E / I", "keys": "ei" },
+        { "id": "lesson-top-03", "title": "无名指 W / O", "keys": "wo" },
+        { "id": "lesson-top-04", "title": "小指 Q / P", "keys": "qp" },
+        { "id": "lesson-top-05", "title": "食指 T / Y", "keys": "ty" },
+        { "id": "lesson-top-06", "title": "上排综合", "keys": "qwertyuiop", "review": true }
+      ]
+    },
+    {
+      "id": "bottom",
+      "name": "下排",
+      "lessons": [
+        { "id": "lesson-bottom-01", "title": "食指 V / M", "keys": "vm" },
+        { "id": "lesson-bottom-02", "title": "中指 C / ,", "keys": "c," },
+        { "id": "lesson-bottom-03", "title": "无名指 X / .", "keys": "x." },
+        { "id": "lesson-bottom-04", "title": "小指 Z / /", "keys": "z/" },
+        { "id": "lesson-bottom-05", "title": "食指 B / N", "keys": "bn" },
+        { "id": "lesson-bottom-06", "title": "全键盘综合", "keys": "abcdefghijklmnopqrstuvwxyz,.", "review": true }
+      ]
+    },
+    {
+      "id": "shift",
+      "name": "Shift 与标点",
+      "lessons": [
+        { "id": "lesson-shift-01", "title": "左右 Shift 与大写", "keys": "", "shift": true },
+        { "id": "lesson-shift-02", "title": "引号与撇号", "keys": "'\"" },
+        { "id": "lesson-shift-03", "title": "问号与感叹号", "keys": "?!" },
+        { "id": "lesson-shift-04", "title": "冒号与括号", "keys": ":()" }
+      ]
+    },
+    {
+      "id": "digits",
+      "name": "数字",
+      "lessons": [
+        { "id": "lesson-digits-01", "title": "数字 1–5", "keys": "12345" },
+        { "id": "lesson-digits-02", "title": "数字 6–0", "keys": "67890" },
+        { "id": "lesson-digits-03", "title": "数字与符号", "keys": "-=" }
+      ]
+    }
+  ]
+}
