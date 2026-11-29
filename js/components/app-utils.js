@@ -89,12 +89,12 @@ const AppUtils = {
         const shareResults = (stats) => {
             if (!stats) return;
             
-            const shareText = `我在键盘打字竞速游戏中取得了 ${stats.wpm} WPM (${stats.cpm} CPM)，准确率 ${stats.accuracy}%！你能超越我吗？`;
+            const shareText = `我在 TypeQuest 打字大冒险中取得了 ${stats.wpm} WPM (${stats.cpm} CPM)，准确率 ${stats.accuracy}%！你能超越我吗？`;
             
             if (navigator.share) {
                 // 使用原生分享API
                 navigator.share({
-                    title: '键盘打字竞速游戏成绩',
+                    title: 'TypeQuest 成绩',
                     text: shareText,
                     url: window.location.href
                 }).catch(console.error);

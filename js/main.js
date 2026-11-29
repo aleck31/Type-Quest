@@ -11,7 +11,7 @@ class GameAppController {
     
     async init() {
         try {
-            console.log('🎮 键盘打字竞速游戏启动中...');
+            console.log('🎮 TypeQuest 启动中...');
             
             // 等待DOM加载完成
             if (document.readyState === 'loading') {
@@ -90,7 +90,7 @@ class GameAppController {
         // 使用GameStore显示通知
         setTimeout(() => {
             window.gameStore.actions.showNotification(
-                '欢迎来到键盘打字竞速游戏！选择模式开始练习吧 🎮',
+                '欢迎来到 TypeQuest 打字大冒险！选择模式开始练习吧 🎮',
                 'info'
             );
         }, 1000);

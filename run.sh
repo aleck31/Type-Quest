@@ -7,7 +7,7 @@ if [ "$1" == "restart" ]; then
     sleep 1
 fi
 
-echo "🚀 启动键盘打字竞速游戏服务器..."
+echo "🚀 启动 TypeQuest 服务器..."
 
 # 检查 uv 是否安装
 if ! command -v uv &> /dev/null; then
