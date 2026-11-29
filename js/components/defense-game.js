@@ -486,7 +486,7 @@ const DefenseGame = {
                     :class="{ shooting: plant.isShooting, dead: !plant.isAlive }"
                 >
                     <div class="plant-icon">
-                        <img v-if="plant.isAlive" src="/assets/images/peashooter.svg" alt="豌豆射手" class="peashooter-img">
+                        <img v-if="plant.isAlive" src="/assets/images/plant-shooter.svg" alt="植物炮手" class="plant-shooter-img">
                         <span v-else>💀</span>
                     </div>
                     <div class="plant-weapon" v-show="plant.isShooting">🌰</div>

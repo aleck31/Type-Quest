@@ -169,9 +169,9 @@
     filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
 }
 
-.plant-icon .peashooter-img {
-    width: 60px;
-    height: 75px;
+.plant-icon .plant-shooter-img {
+    width: 68px;
+    height: 85px;
     object-fit: contain;
 }
 
