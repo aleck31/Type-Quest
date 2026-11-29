@@ -4,6 +4,7 @@ TypeQuest · 打字大冒险 - FastAPI后端
 """
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
@@ -310,8 +311,23 @@ async def get_game_analytics():
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"获取分析数据失败: {str(e)}")
 
-# 挂载静态文件
-app.mount("/", StaticFiles(directory=".", html=True), name="static")
+# 只提供游戏页面用到的文件；挂载整个项目目录会把 .git、.dev、main.py 一并暴露
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+for static_dir in ("css", "js", "assets"):
+    app.mount(f"/{static_dir}", StaticFiles(directory=os.path.join(BASE_DIR, static_dir)), name=static_dir)
+
+@app.get("/", include_in_schema=False)
+async def index_page():
+    return FileResponse(os.path.join(BASE_DIR, "index.html"))
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon_ico():
+    return FileResponse(os.path.join(BASE_DIR, "favicon.ico"))
+
+@app.get("/favicon.png", include_in_schema=False)
+async def favicon_png():
+    return FileResponse(os.path.join(BASE_DIR, "favicon.png"))
 
 if __name__ == "__main__":
     import uvicorn
