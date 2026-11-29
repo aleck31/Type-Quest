@@ -918,3 +918,33 @@ body::before {
         grid-template-columns: 1fr;
     }
 }
+/* ===== 触屏软键盘 ===== */
+/* 隐藏输入框：不能 display:none，否则无法聚焦唤出键盘 */
+.touch-keyboard-input {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    font-size: 16px; /* 小于 16px 时 iOS 聚焦会放大页面 */
+    pointer-events: none;
+}
+
+.touch-keyboard-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 900;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}

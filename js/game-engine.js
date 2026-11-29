@@ -393,6 +393,10 @@ class GameEngine extends Utils.EventEmitter {
 
         if (!gameState.isPlaying || gameState.isPaused || gameState.isCompleted) return;
 
+        // 输入法组合中的按键（Android 软键盘的 keydown 多为 229/Unidentified）不带字符，
+        // 字符由 touch-keyboard.js 从 input 事件补发
+        if (e.isComposing || e.keyCode === 229 || e.key === 'Unidentified') return;
+
         // 防御模式：路由给 defenseEngine 自己的单词匹配逻辑
         if (gameState.mode === 'defense') {
             if (window.defenseEngine) {
