@@ -137,3 +137,26 @@ export class ShiftTracker {
     this.held.clear()
   }
 }
+
+const ROW_ORDER: Row[] = ['number', 'top', 'home', 'bottom', 'space']
+
+/** Where `target` sits relative to `from` on the keyboard, in Chinese, e.g. "右边" or "左上方". */
+export function directionFrom(from: string, target: string): string | undefined {
+  const a = keyForChar(from)?.key
+  const b = keyForChar(target)?.key
+  if (!a || !b || a.code === b.code) return undefined
+  const rowDelta = ROW_ORDER.indexOf(b.row) - ROW_ORDER.indexOf(a.row)
+  const colA = ROWS[a.row].findIndex(([code]) => code === a.code)
+  const colB = ROWS[b.row].findIndex(([code]) => code === b.code)
+  const horizontal = rowDelta === 0 ? (colB > colA ? '右' : '左') : colB > colA + 1 ? '右' : colB < colA - 1 ? '左' : ''
+  const vertical = rowDelta < 0 ? '上' : rowDelta > 0 ? '下' : ''
+  return vertical ? `${horizontal}${vertical}方` : `${horizontal}边`
+}
+
+const FINGER_NAMES: Record<Finger, string> = { pinky: '小指', ring: '无名指', middle: '中指', index: '食指', thumb: '拇指' }
+
+/** "左手无名指", or "拇指" for Space. */
+export function fingerName(key: PhysicalKey): string {
+  if (key.finger === 'thumb') return '拇指'
+  return `${key.hand === 'left' ? '左手' : '右手'}${FINGER_NAMES[key.finger]}`
+}
