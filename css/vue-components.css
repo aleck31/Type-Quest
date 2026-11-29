@@ -269,3 +269,47 @@
         grid-template-columns: 1fr 1fr;
     }
 }
+
+/* 经典/单词模式结算面板（叠加在 .text-display 上，沿用各主题的背景与边框） */
+.game-result {
+    text-align: center;
+}
+
+.game-result-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: var(--text-color, #fff);
+}
+
+.game-result-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.game-result-stat {
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(127, 127, 127, 0.15);
+}
+
+.game-result-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #ccc);
+    margin-bottom: 5px;
+}
+
+.game-result-value {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--text-color, #fff);
+}
+
+@media (max-width: 480px) {
+    .game-result-value {
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
+}

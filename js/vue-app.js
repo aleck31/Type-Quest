@@ -68,6 +68,45 @@ const VueTypingGameApp = {
             return `${minutes}:${seconds.toString().padStart(2, '0')}`;
         });
         
+        // 经典/单词模式的结算面板：游戏完成时记下成绩，开局、重置或切换模式时清除
+        const lastResult = ref(null);
+
+        const handleGameCompleted = (stats) => {
+            if (!stats || !['classic', 'words'].includes(stats.mode)) return;
+            const words = gameStore.getState('words');
+            lastResult.value = { ...stats, wordsCompleted: words.wordsCompleted, totalWords: words.totalWords };
+        };
+
+        const clearResult = () => {
+            lastResult.value = null;
+        };
+
+        const resultTitle = computed(() => {
+            const result = lastResult.value;
+            if (!result) return '';
+            if (result.mode === 'words') {
+                return result.wordsCompleted < result.totalWords ? '⏰ 时间到！' : '🎉 全部完成！';
+            }
+            return '🎉 完成！';
+        });
+
+        const resultItems = computed(() => {
+            const result = lastResult.value;
+            if (!result) return [];
+            const seconds = result.timeElapsed || 0;
+            return [
+                { label: '速度', value: `${Math.round(result.wpm || 0)} WPM` },
+                { label: '准确率', value: `${Math.min(100, Math.max(0, result.accuracy ?? 100)).toFixed(1)}%` },
+                result.mode === 'words'
+                    ? { label: '完成单词', value: `${result.wordsCompleted}/${result.totalWords}` }
+                    : { label: '错误', value: String(result.errors || 0) },
+                { label: '用时', value: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` }
+            ];
+        });
+
+        // 排行榜弹窗由 AppUtils 管理，经 gameStore 事件打开
+        const openLeaderboard = () => gameStore.emit('openLeaderboard');
+
         // 事件处理器
         const handleModeChanged = (mode) => {
             if (gameState.value.isPlaying) {
@@ -75,6 +114,7 @@ const VueTypingGameApp = {
                 return;
             }
 
+            clearResult();
             console.log(`🎮 切换到 ${mode} 模式`);
 
             // 统一由game-engine处理模式切换（其内部会调用 gameStore.actions.setMode，
@@ -162,10 +202,16 @@ const VueTypingGameApp = {
         
         // 生命周期钩子
         onMounted(() => {
+            window.gameEngine?.on('gameCompleted', handleGameCompleted);
+            window.gameEngine?.on('gameStarted', clearResult);
+            window.gameEngine?.on('gameReset', clearResult);
             console.log('🎮 Vue 应用已挂载');
         });
-        
+
         onUnmounted(() => {
+            window.gameEngine?.off('gameCompleted', handleGameCompleted);
+            window.gameEngine?.off('gameStarted', clearResult);
+            window.gameEngine?.off('gameReset', clearResult);
             console.log('🎮 Vue 应用卸载');
         });
         
@@ -190,7 +236,11 @@ const VueTypingGameApp = {
             handleResetGame,
             handleDifficultyChanged,
             handleTimeLimitChanged,
-            formattedTime
+            formattedTime,
+            lastResult,
+            resultTitle,
+            resultItems,
+            openLeaderboard
         };
     },
     template: `
@@ -228,8 +278,20 @@ const VueTypingGameApp = {
                 <!-- 游戏统计信息（复用GameStats组件） -->
                 <game-stats :game-state="gameState" class="basic-stats-inline" />
                 
+                <!-- 结算面板：替换文本区域，开始新一局时消失 -->
+                <div v-if="lastResult" class="text-display game-result">
+                    <div class="game-result-title">{{ resultTitle }}</div>
+                    <div class="game-result-stats">
+                        <div v-for="item in resultItems" :key="item.label" class="game-result-stat">
+                            <div class="game-result-label">{{ item.label }}</div>
+                            <div class="game-result-value">{{ item.value }}</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" @click="openLeaderboard">🏆 看排行榜</button>
+                </div>
+
                 <!-- 文本显示区域 -->
-                <div class="text-display">
+                <div v-else class="text-display">
                     <div class="text-content">
                         <div v-if="textState.highlightedText"
                              v-html="textState.highlightedText">

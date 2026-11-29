@@ -56,8 +56,8 @@ class StatsManager extends Utils.EventEmitter {
                     // 暂停中：使用暂停开始时的时间
                     timeElapsed = Math.floor((gameState.pauseStartTime - gameState.startTime) / 1000);
                 } else {
-                    // 正常游戏中：使用当前时间
-                    timeElapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+                    // 已结束：停在结束时刻；进行中：使用当前时间
+                    timeElapsed = Math.floor(((gameState.endTime || Date.now()) - gameState.startTime) / 1000);
                 }
             }
             
