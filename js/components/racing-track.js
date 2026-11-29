@@ -55,6 +55,7 @@ const RacingTrack = {
             isRunning: false,
             isPaused: false,
             timeLeft: 60,
+            elapsed: 0, // 实际比赛时长（秒，不含暂停），按帧累加，驱动 AI 平滑前进
             playerPosition: 0,
             aiPositions: {},
             rankings: [],
@@ -189,6 +190,7 @@ const RacingTrack = {
             console.log('🏎️ 赛车比赛开始！难度:', difficultyConfig.value.name);
             raceState.value.isRunning = true;
             raceState.value.timeLeft = difficultyConfig.value.raceTime;
+            raceState.value.elapsed = 0;
             raceState.value.playerPosition = 0;
             raceState.value.overtakeCount = 0;
             raceState.value.score = 0;
@@ -196,13 +198,7 @@ const RacingTrack = {
             initAiPositions();
             lastUpdateTime.value = performance.now();
 
-            // 启动计时器
-            raceTimer.value = setInterval(() => {
-                raceState.value.timeLeft--;
-                if (raceState.value.timeLeft <= 0) {
-                    finishRace();
-                }
-            }, 1000);
+            startRaceTimer();
 
             // 启动游戏循环
             updateLoop();
@@ -213,14 +209,11 @@ const RacingTrack = {
             if (!raceState.value.isRunning || raceState.value.isPaused) return;
 
             const now = performance.now();
-            const deltaTime = (now - lastUpdateTime.value) / 1000;
+            raceState.value.elapsed += (now - lastUpdateTime.value) / 1000;
             lastUpdateTime.value = now;
 
-            // 玩家位置每帧重算：公式依赖持续增长的 timeElapsed，
-            // 不能只靠 wpm 变化的 watch 驱动（wpm 平稳时车会冻结）
-            updatePlayerPosition(props.statsState.wpm || 0);
-            updateAICars(deltaTime);
-            checkOvertakes();
+            updatePlayerPosition();
+            updateAICars();
 
             // 到达终点即结束（先冲线者胜）；计时归零是兜底，在 raceTimer 里处理
             if (hasReachedFinish()) {
@@ -236,6 +229,17 @@ const RacingTrack = {
             const len = config.value.trackLength;
             if (raceState.value.playerPosition >= len) return true;
             return aiCars.value.some(car => (raceState.value.aiPositions[car.id] || 0) >= len);
+        };
+
+        // 倒计时；超越也每秒结算一次：位置逐帧变化，并驾齐驱时名次会随每次按键来回翻转，逐帧计数会刷高超越次数
+        const startRaceTimer = () => {
+            raceTimer.value = setInterval(() => {
+                checkOvertakes();
+                raceState.value.timeLeft--;
+                if (raceState.value.timeLeft <= 0) {
+                    finishRace();
+                }
+            }, 1000);
         };
 
         // 暂停比赛
@@ -255,13 +259,7 @@ const RacingTrack = {
             raceState.value.isPaused = false;
             lastUpdateTime.value = performance.now();
 
-            // 重新启动计时器
-            raceTimer.value = setInterval(() => {
-                raceState.value.timeLeft--;
-                if (raceState.value.timeLeft <= 0) {
-                    finishRace();
-                }
-            }, 1000);
+            startRaceTimer();
 
             // 重新启动游戏循环
             updateLoop();
@@ -279,30 +277,31 @@ const RacingTrack = {
             }
         };
 
-        // 更新玩家位置（由外部WPM驱动）
-        const updatePlayerPosition = (wpm) => {
+        // 玩家位置 = 已打对字符数 / 5 × 速度系数（即 wpm × 时长，与 AI 同一标尺），每打对一个字就前进
+        const updatePlayerPosition = () => {
             if (!raceState.value.isRunning || raceState.value.isPaused) return;
 
-            const timeElapsed = difficultyConfig.value.raceTime - raceState.value.timeLeft;
-            const speedFactor = wpm / 60;
-            const gameplay = config.value.gameplay;
+            // 累计 = 已完成段落（stats 入账）+ 当前段打对的字符
+            const { currentText, userInput } = window.gameStore.getState('text');
+            let correctChars = window.gameStore.getState('stats').correctChars || 0;
+            for (let i = 0; i < userInput.length; i++) {
+                if (userInput[i] === currentText[i]) correctChars++;
+            }
             raceState.value.playerPosition = Math.min(
-                speedFactor * timeElapsed * gameplay.wpmToSpeedFactor,
+                (correctChars / 5) * config.value.gameplay.wpmToSpeedFactor,
                 config.value.trackLength
             );
         };
 
-        // 更新AI赛车
-        const updateAICars = (deltaTime) => {
-            const timeElapsed = difficultyConfig.value.raceTime - raceState.value.timeLeft;
+        // AI 位置 = 设定 wpm × 实际比赛时长
+        const updateAICars = () => {
             const speedMultiplier = difficultyConfig.value.aiSpeedMultiplier;
             const gameplay = config.value.gameplay;
 
             aiCars.value.forEach(car => {
                 const effectiveWpm = car.baseWpm * speedMultiplier;
-                const speedFactor = effectiveWpm / 60;
                 raceState.value.aiPositions[car.id] = Math.min(
-                    speedFactor * timeElapsed * gameplay.wpmToSpeedFactor,
+                    (effectiveWpm / 60) * raceState.value.elapsed * gameplay.wpmToSpeedFactor,
                     config.value.trackLength
                 );
             });
@@ -393,6 +392,7 @@ const RacingTrack = {
             raceState.value.isRunning = false;
             raceState.value.isPaused = false;
             raceState.value.timeLeft = difficultyConfig.value.raceTime;
+            raceState.value.elapsed = 0;
             raceState.value.playerPosition = 0;
             raceState.value.overtakeCount = 0;
             raceState.value.finalRank = 0;
