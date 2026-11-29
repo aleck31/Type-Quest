@@ -506,8 +506,9 @@ class PerformanceMonitor {
             window.gameStore.emit('performanceIssue', issue);
         }
         
-        // 在调试模式下显示通知
-        if (window.errorHandler && window.errorHandler.isDebugMode) {
+        // 只在显式开启调试（localStorage.debug = 'true'）时弹出；isDebugMode 按主机名判定，
+        // 玩家本来就在 localhost 上玩，用它会把性能警告弹给玩家
+        if (window.errorHandler && localStorage.getItem('debug') === 'true') {
             const message = this.getPerformanceIssueMessage(type, data);
             window.errorHandler.showNativeNotification(message, 'warning');
         }
