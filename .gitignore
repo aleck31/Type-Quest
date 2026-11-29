@@ -80,3 +80,11 @@ userdata/
 # 媒体文件（如果很大的话）
 # assets/audio/
 # assets/images/
+
+# Node / Vite / Playwright
+node_modules/
+dist/
+dist-ssr/
+*.local
+test-results/
+playwright-report/

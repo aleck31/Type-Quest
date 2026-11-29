@@ -1,0 +1,49 @@
+/* Design tokens from the approved v3 prototype (.dev/prototypes/v3r3) */
+/* Typography */
+@font-face {
+  font-family: "Archivo Black";
+  src: url("../assets/fonts/ArchivoBlack-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-024F;
+}
+:root {
+  --font-ui: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-display: "Archivo Black", var(--font-ui);
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-body: 1rem;
+  --text-title: 1.5rem;
+  --text-display: 2.25rem;
+  --canvas: #b8ddea;
+  --surface: #fffdf5;
+  --ink: #20344f;
+  --muted: #647382;
+  --line: #aabac6;
+  --blue: #386aa6;
+  --plant: #439849;
+  --magic: #51428b;
+  --race: #d64f3c;
+  --record: #f4cb59;
+  --gold: #f3bd42;
+  --pinky: #f4978e;
+  --ring: #f7c66b;
+  --middle: #8fd694;
+  --index: #7fb3f5;
+  --thumb: #c7b8f5;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-xs: .25rem;
+  --radius-sm: .5rem;
+  --radius-md: .8rem;
+  --radius-lg: 1.1rem;
+  --radius-xl: 1.3rem;
+  --shadow-panel: 0 5px 0 #829aa8, inset 0 2px #fff;
+  --shadow-stage: 0 8px 0 #748c9c;
+  --touch-size: 2.75rem;
+}
