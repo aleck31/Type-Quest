@@ -22,7 +22,8 @@ uv sync
 
 # 启动服务器
 echo "🎮 启动游戏服务器..."
-uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+# 默认仅本机可访问；局域网设备（如手机）试玩时用 HOST=0.0.0.0 ./run.sh
+uv run uvicorn main:app --host "${HOST:-127.0.0.1}" --port 8000 --reload
 
 echo "✅ 服务器已启动！"
 echo "🌐 游戏地址: http://localhost:8000"

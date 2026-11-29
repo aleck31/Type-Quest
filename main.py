@@ -313,4 +313,5 @@ app.mount("/", StaticFiles(directory=".", html=True), name="static")
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
+    # reload 需要导入字符串而非 app 对象
+    uvicorn.run("main:app", app_dir=os.path.dirname(os.path.abspath(__file__)), host="127.0.0.1", port=8000, reload=True)
