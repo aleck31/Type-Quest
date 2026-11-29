@@ -325,21 +325,6 @@ body::before {
     font-style: italic;
 }
 
-/* 性能优化: 虚拟化大文本 */
-.text-chunk-hidden {
-    display: inline-block;
-    height: 1.2em;
-    position: relative;
-    color: transparent;
-}
-
-.text-chunk-hidden:before {
-    content: "...";
-    position: absolute;
-    left: 0;
-    opacity: 0.5;
-    color: var(--text-color);
-}
 
 /* 文本状态样式：高亮只改颜色，不加内边距/边框。字符按状态分组成 span，
    盒子尺寸一变，光标前进时分组边界两侧的字母就会左右跳动 */

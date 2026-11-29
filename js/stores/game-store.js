@@ -443,25 +443,15 @@ class GameStore extends Utils.EventEmitter {
             // 性能优化：使用字符串拼接数组而不是+=操作
             const chunks = [];
             
-            // 性能优化：仅处理视觉可见部分，避免处理超大文本
-            // 减小可见范围以提高性能
-            const visibleStartPos = Math.max(0, userInput.length - 100);
-            const visibleEndPos = Math.min(currentText.length, userInput.length + 150);
-            
-            // 先添加前面不可见部分的长度占位符
-            if (visibleStartPos > 0) {
-                chunks.push(`<span class="text-chunk-hidden" data-length="${visibleStartPos}"></span>`);
-            }
-            
-            // 性能优化: 每10个字符作为一组进行处理，而不是每个字符一个span
+            // 始终渲染全文：只渲染光标附近的窗口会在前面丢字，每敲一键整段文字左移一格
+            // 连续同状态的字符合并成一个 span
             let currentGroup = {
                 type: null,
                 chars: [],
-                start: visibleStartPos
+                start: 0
             };
-            
-            // 批量处理可见部分的字符
-            for (let i = visibleStartPos; i < visibleEndPos; i++) {
+
+            for (let i = 0; i < currentText.length; i++) {
                 const char = currentText[i];
                 let charType;
                 
@@ -506,12 +496,6 @@ class GameStore extends Utils.EventEmitter {
                     .replace(/ /g, '&nbsp;')
                     .replace(/\n/g, '<br>');
                 chunks.push(`<span class="${cssClass}">${displayText}</span>`);
-            }
-            
-            // 添加后面不可见部分的长度占位符
-            if (visibleEndPos < currentText.length) {
-                const hiddenLength = currentText.length - visibleEndPos;
-                chunks.push(`<span class="text-chunk-hidden" data-length="${hiddenLength}"></span>`);
             }
             
             // 性能优化：使用join而不是累加字符串
