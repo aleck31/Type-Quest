@@ -22,7 +22,7 @@ const DefenseGame = {
             isCompleted: false,
             difficulty: 'easy',
             currentWave: 1,
-            totalWaves: 4,
+            totalWaves: defenseEngine.difficultyConfig.easy.waves,
             score: 0
         });
         
@@ -38,28 +38,29 @@ const DefenseGame = {
         const zombies = ref([]);
         const bullets = ref([]);
         
-        // 难度配置
+        // 难度配置：波数取自引擎配置（data/config/defense.json），避免与实际波数不一致
+        const wavesOf = (key) => defenseEngine.difficultyConfig[key]?.waves;
         const difficulties = ref([
             {
                 key: 'easy',
                 name: '简单',
                 icon: '🌱',
-                desc: '3波 | 基础僵尸',
-                waves: 3
+                desc: `${wavesOf('easy')}波 | 基础僵尸`,
+                waves: wavesOf('easy')
             },
             {
                 key: 'medium',
                 name: '中等',
                 icon: '🌿',
-                desc: '6波 | 混合僵尸',
-                waves: 6
+                desc: `${wavesOf('medium')}波 | 混合僵尸`,
+                waves: wavesOf('medium')
             },
             {
                 key: 'hard',
                 name: '困难',
                 icon: '🌳',
-                desc: '10波 | 强力僵尸',
-                waves: 10
+                desc: `${wavesOf('hard')}波 | 强力僵尸`,
+                waves: wavesOf('hard')
             }
         ]);
         
@@ -218,7 +219,9 @@ const DefenseGame = {
         const handleGameOver = (results) => {
             gameState.isPlaying = false;
             gameState.isCompleted = true;
-            
+            currentTarget.value = null;
+            userInput.value = '';
+
             console.log('🎮 植物防御游戏结束', results);
             
             // 显示结果通知
