@@ -1,0 +1,1528 @@
+{
+ "worlds": [
+  {
+   "id": "plant",
+   "name": "植物世界",
+   "theme": "plant",
+   "modesLabel": "单词 · 植物防御",
+   "summary": "单词与植物防御交替",
+   "levels": [
+    {
+     "id": "plant-01",
+     "mode": "words",
+     "title": "嫩芽初长",
+     "goal": "打完 15 个短单词，找回手感。",
+     "skills": [
+      "短单词",
+      "准确率"
+     ],
+     "params": {
+      "pools": [
+       "short"
+      ],
+      "count": 15
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 90
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 95
+       },
+       {
+        "metric": "wpm",
+        "min": 15
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-02",
+     "mode": "defense",
+     "title": "花园第一夜",
+     "goal": "僵尸从三条小路走来，打出头顶的单词击退它们。",
+     "skills": [
+      "短单词",
+      "反应"
+     ],
+     "params": {
+      "waves": [
+       4,
+       5
+      ],
+      "walkSeconds": 24,
+      "spawnSeconds": 3.2,
+      "pools": [
+       "short"
+      ],
+      "toughShare": 0
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 100
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-03",
+     "mode": "words",
+     "title": "花圃常用词",
+     "goal": "打完 20 个常用词，保持节奏。",
+     "skills": [
+      "常用词",
+      "节奏"
+     ],
+     "params": {
+      "pools": [
+       "short",
+       "medium"
+      ],
+      "count": 20
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 90
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 95
+       },
+       {
+        "metric": "wpm",
+        "min": 18
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-04",
+     "mode": "defense",
+     "title": "菜园保卫战",
+     "goal": "三波僵尸，更快的脚步。",
+     "skills": [
+      "常用词",
+      "反应"
+     ],
+     "params": {
+      "waves": [
+       5,
+       6,
+       6
+      ],
+      "walkSeconds": 22,
+      "spawnSeconds": 2.8,
+      "pools": [
+       "short",
+       "medium"
+      ],
+      "toughShare": 0
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 100
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-05",
+     "mode": "words",
+     "title": "常用词挑战",
+     "goal": "完成 25 个常用词，提升准确率与速度。",
+     "skills": [
+      "常用词",
+      "准确率",
+      "速度"
+     ],
+     "params": {
+      "pools": [
+       "medium"
+      ],
+      "count": 25
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 90
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 97
+       },
+       {
+        "metric": "wpm",
+        "min": 22
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-06",
+     "mode": "defense",
+     "title": "温室防线",
+     "goal": "有的僵尸要打两个单词才能击退。",
+     "skills": [
+      "常用词",
+      "专注"
+     ],
+     "params": {
+      "waves": [
+       6,
+       7,
+       8
+      ],
+      "walkSeconds": 21,
+      "spawnSeconds": 2.6,
+      "pools": [
+       "medium"
+      ],
+      "toughShare": 0.2
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 100
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-07",
+     "mode": "words",
+     "title": "长单词攀登",
+     "goal": "长单词更考验手指的连贯。",
+     "skills": [
+      "长单词",
+      "连贯"
+     ],
+     "params": {
+      "pools": [
+       "long"
+      ],
+      "count": 25
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 90
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 96
+       },
+       {
+        "metric": "wpm",
+        "min": 24
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-08",
+     "mode": "defense",
+     "title": "果园夜袭",
+     "goal": "四波僵尸，长短单词混合。",
+     "skills": [
+      "混合单词",
+      "反应"
+     ],
+     "params": {
+      "waves": [
+       6,
+       7,
+       8,
+       9
+      ],
+      "walkSeconds": 20,
+      "spawnSeconds": 2.4,
+      "pools": [
+       "medium",
+       "long"
+      ],
+      "toughShare": 0.25
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 100
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-09",
+     "mode": "words",
+     "title": "混合词冲刺",
+     "goal": "长短单词混合，冲击速度。",
+     "skills": [
+      "混合单词",
+      "速度"
+     ],
+     "params": {
+      "pools": [
+       "short",
+       "medium",
+       "long"
+      ],
+      "count": 30
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 92
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "accuracy",
+        "min": 97
+       },
+       {
+        "metric": "wpm",
+        "min": 26
+       }
+      ]
+     ]
+    },
+    {
+     "id": "plant-10",
+     "mode": "defense",
+     "title": "最后一波",
+     "goal": "守住五波进攻，通过植物世界。",
+     "skills": [
+      "混合单词",
+      "耐力"
+     ],
+     "params": {
+      "waves": [
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "walkSeconds": 19,
+      "spawnSeconds": 2.2,
+      "pools": [
+       "medium",
+       "long"
+      ],
+      "toughShare": 0.3
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 100
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magic",
+   "name": "魔法世界",
+   "theme": "magic",
+   "modesLabel": "咒语对决 · 第 10 关 Boss",
+   "summary": "咒语对决，重准确",
+   "levels": [
+    {
+     "id": "magic-01",
+     "mode": "spell",
+     "title": "学徒试炼",
+     "goal": "打出完整咒语击中稻草人。全对触发暴击。",
+     "skills": [
+      "整句",
+      "空格"
+     ],
+     "params": {
+      "enemy": "训练稻草人",
+      "enemyHp": 60,
+      "pace": 10,
+      "spells": [
+       "light the lamp",
+       "wake the wind",
+       "lift the stone",
+       "open the door",
+       "call the rain",
+       "bring the light"
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-02",
+     "mode": "spell",
+     "title": "石像苏醒",
+     "goal": "咒语开头要大写。",
+     "skills": [
+      "大写",
+      "句号"
+     ],
+     "params": {
+      "enemy": "石像守卫",
+      "enemyHp": 80,
+      "pace": 11,
+      "spells": [
+       "Shield up.",
+       "Light the torch.",
+       "Stone, stand still.",
+       "Open the north gate.",
+       "Raise the bridge.",
+       "Send the stone back."
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-03",
+     "mode": "spell",
+     "title": "风语回廊",
+     "goal": "逗号和句号都要打对。",
+     "skills": [
+      "逗号",
+      "大写"
+     ],
+     "params": {
+      "enemy": "风之精灵",
+      "enemyHp": 90,
+      "pace": 12,
+      "spells": [
+       "Wind, be calm.",
+       "Rain, fall softly.",
+       "Fire, rise and burn.",
+       "Moon, show the way.",
+       "Stone, hold the wall.",
+       "Light, find the door."
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-04",
+     "mode": "spell",
+     "title": "火球三连",
+     "goal": "咒语里出现了数字。",
+     "skills": [
+      "数字",
+      "大写"
+     ],
+     "params": {
+      "enemy": "火焰蜥蜴",
+      "enemyHp": 100,
+      "pace": 12,
+      "spells": [
+       "Cast 3 fireballs.",
+       "Light 2 torches now.",
+       "Send 5 sparks north.",
+       "Raise 4 ice walls.",
+       "Call 6 silver birds.",
+       "Throw 7 bright stars."
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-05",
+     "mode": "spell",
+     "title": "回声封印",
+     "goal": "句子更长，先求稳再求快。",
+     "skills": [
+      "长句",
+      "稳定"
+     ],
+     "params": {
+      "enemy": "回声幽灵",
+      "enemyHp": 110,
+      "pace": 13,
+      "spells": [
+       "Seal the echo in the cave.",
+       "Quiet voices, go to sleep.",
+       "Lock the door with 9 keys.",
+       "Bring back the lost song.",
+       "Close the hall of whispers.",
+       "Silence the bell at midnight."
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-06",
+     "mode": "spell",
+     "title": "霜冻之门",
+     "goal": "感叹号需要 Shift。",
+     "skills": [
+      "感叹号",
+      "Shift"
+     ],
+     "params": {
+      "enemy": "霜门守卫",
+      "enemyHp": 120,
+      "pace": 14,
+      "spells": [
+       "Freeze, Shadow Wolf!",
+       "Ice, cover the river!",
+       "Snow, hide the path!",
+       "Frost, guard the gate!",
+       "Cold wind, blow north!",
+       "Winter, stop the storm!"
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-07",
+     "mode": "spell",
+     "title": "影狼出没",
+     "goal": "撇号和问号也来了。",
+     "skills": [
+      "撇号",
+      "问号"
+     ],
+     "params": {
+      "enemy": "影狼",
+      "enemyHp": 130,
+      "pace": 15,
+      "spells": [
+       "Don't let it escape!",
+       "Where did the wolf go?",
+       "It's hiding in the dark.",
+       "Can you hear its steps?",
+       "We won't give up now!",
+       "Who opened the old gate?"
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-08",
+     "mode": "spell",
+     "title": "星辰图书馆",
+     "goal": "长句与标点混合。",
+     "skills": [
+      "长句",
+      "分号"
+     ],
+     "params": {
+      "enemy": "书灵",
+      "enemyHp": 140,
+      "pace": 16,
+      "spells": [
+       "Open the book of stars, page 12.",
+       "Every word you read becomes light.",
+       "Find the map, then follow the moon.",
+       "The library never sleeps; neither do we.",
+       "Turn 3 pages and say the name.",
+       "Knowledge is the strongest shield!"
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-09",
+     "mode": "spell",
+     "title": "雷鸣塔顶",
+     "goal": "塔顶风急，咒语又长又快。",
+     "skills": [
+      "长句",
+      "数字"
+     ],
+     "params": {
+      "enemy": "雷鸣骑士",
+      "enemyHp": 150,
+      "pace": 17,
+      "spells": [
+       "Thunder, strike the iron tower!",
+       "Call 8 bolts from the dark cloud.",
+       "Hold the shield, then strike back!",
+       "The storm ends when I say so.",
+       "Lightning can't hit what it can't see.",
+       "Climb 99 steps and ring the bell!"
+      ]
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    },
+    {
+     "id": "magic-10",
+     "mode": "spell",
+     "title": "暗影君主",
+     "goal": "Boss 战：连续长咒语，击破护盾后一鼓作气。",
+     "skills": [
+      "长句",
+      "Boss"
+     ],
+     "params": {
+      "enemy": "暗影君主",
+      "enemyHp": 240,
+      "pace": 18,
+      "spells": [
+       "Break the seal, strike twice!",
+       "Light of dawn, burn the shadow!",
+       "Stars above, lend me your power.",
+       "The crown falls; the night is over!",
+       "Every shadow fades in the morning sun.",
+       "By 7 moons and 3 stars, be gone!",
+       "Return the stolen light to the castle.",
+       "This is the final spell: shine!"
+      ],
+      "boss": true
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "hpPercent",
+        "min": 50
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "mistakes",
+        "max": 0
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "name": "赛车世界",
+   "theme": "racing",
+   "modesLabel": "限时短文 · 赛车追逐",
+   "summary": "限时短文与赛车交替",
+   "levels": [
+    {
+     "id": "race-01",
+     "mode": "passage",
+     "title": "起步练习",
+     "goal": "在时限内打完短文，目标 15 WPM。",
+     "skills": [
+      "短文",
+      "节奏"
+     ],
+     "params": {
+      "targetWpm": 15,
+      "text": "A good driver looks far ahead. Keep your hands steady, breathe slowly, and let the road come to you."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 15
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 15
+       },
+       {
+        "metric": "accuracy",
+        "min": 95
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-02",
+     "mode": "race",
+     "title": "热身赛",
+     "goal": "打字驱动赛车，至少超过一辆车。",
+     "skills": [
+      "速度",
+      "稳定"
+     ],
+     "params": {
+      "ai": [
+       9,
+       12,
+       15
+      ],
+      "text": "The lights turn green and the cars roll forward. Stay calm, keep a steady pace, and pass them one by one."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 3
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 2
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 1
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-03",
+     "mode": "passage",
+     "title": "弯道节奏",
+     "goal": "弯道多，先稳后快，目标 18 WPM。",
+     "skills": [
+      "短文",
+      "节奏"
+     ],
+     "params": {
+      "targetWpm": 18,
+      "text": "Before a sharp turn, a racer slows down a little. After the turn, the car speeds up again. Typing works the same way: slow down for hard words, then keep going."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 18
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 18
+       },
+       {
+        "metric": "accuracy",
+        "min": 95
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-04",
+     "mode": "race",
+     "title": "海岸公路",
+     "goal": "海风很大，别被落下。",
+     "skills": [
+      "速度",
+      "专注"
+     ],
+     "params": {
+      "ai": [
+       11,
+       15,
+       19
+      ],
+      "text": "The coast road runs along the blue sea. Waves crash on the rocks below, and the wind pushes against the car. Hold the line and do not look back."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 3
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 2
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 1
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-05",
+     "mode": "passage",
+     "title": "稳住呼吸",
+     "goal": "目标 21 WPM，准确率决定成败。",
+     "skills": [
+      "短文",
+      "准确率"
+     ],
+     "params": {
+      "targetWpm": 21,
+      "text": "Fast fingers come from calm minds. When you make a mistake, do not rush to fix it. Find the right key, press it, and keep your rhythm. Speed will follow accuracy."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 21
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 21
+       },
+       {
+        "metric": "accuracy",
+        "min": 95
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-06",
+     "mode": "race",
+     "title": "山路夜赛",
+     "goal": "夜色中的山路，对手更快了。",
+     "skills": [
+      "速度",
+      "夜赛"
+     ],
+     "params": {
+      "ai": [
+       13,
+       18,
+       23
+      ],
+      "text": "Night falls over the mountain road. Only the headlights show the way. The other drivers know these curves well, so every clean keystroke matters tonight."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 3
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 2
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 1
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-07",
+     "mode": "passage",
+     "title": "精准换挡",
+     "goal": "标点和数字更多，目标 24 WPM。",
+     "skills": [
+      "数字",
+      "标点"
+     ],
+     "params": {
+      "targetWpm": 24,
+      "text": "In 1996, a small team built a race car in just 9 months. They tested it 120 times, fixed every problem, and won their first race by 2 seconds. Hard work, not luck, made them fast."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 24
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 24
+       },
+       {
+        "metric": "accuracy",
+        "min": 95
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-08",
+     "mode": "race",
+     "title": "沙漠拉力",
+     "goal": "烈日下的长距离拉力赛。",
+     "skills": [
+      "速度",
+      "耐力"
+     ],
+     "params": {
+      "ai": [
+       15,
+       20,
+       26
+      ],
+      "text": "The desert rally starts at sunrise. Sand flies into the air as the cars race across the dunes. The track is long and hot, and only the steady driver will reach the finish line first."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 3
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 2
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 1
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-09",
+     "mode": "passage",
+     "title": "长直道",
+     "goal": "最长的一段短文，目标 27 WPM。",
+     "skills": [
+      "长文",
+      "专注"
+     ],
+     "params": {
+      "targetWpm": 27,
+      "text": "On a long straight road, the engine sings and the world rushes past. It is easy to relax here, but champions stay focused. They know that one careless moment can cost the whole race, so they keep their eyes, and their fingers, on the road ahead."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 27
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "wpm",
+        "min": 27
+       },
+       {
+        "metric": "accuracy",
+        "min": 95
+       }
+      ]
+     ]
+    },
+    {
+     "id": "race-10",
+     "mode": "race",
+     "title": "大奖赛",
+     "goal": "赛车世界决赛，冲击第一名。",
+     "skills": [
+      "速度",
+      "决赛"
+     ],
+     "params": {
+      "ai": [
+       17,
+       23,
+       29
+      ],
+      "text": "This is the grand final. The crowd stands and cheers as the cars take their places. Every racer here has won before, but only one can lift the trophy today. Keep your rhythm, trust your fingers, and drive to the finish."
+     },
+     "stars": [
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 3
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 2
+       }
+      ],
+      [
+       {
+        "metric": "completed",
+        "min": 1
+       },
+       {
+        "metric": "rank",
+        "max": 1
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

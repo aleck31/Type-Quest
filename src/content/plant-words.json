@@ -1,0 +1,732 @@
+{
+"short": [
+{
+"w": "sun",
+"zh": "太阳"
+},
+{
+"w": "sky",
+"zh": "天空"
+},
+{
+"w": "leaf",
+"zh": "叶子"
+},
+{
+"w": "seed",
+"zh": "种子"
+},
+{
+"w": "root",
+"zh": "根"
+},
+{
+"w": "tree",
+"zh": "树"
+},
+{
+"w": "rain",
+"zh": "雨"
+},
+{
+"w": "soil",
+"zh": "土壤"
+},
+{
+"w": "bee",
+"zh": "蜜蜂"
+},
+{
+"w": "bug",
+"zh": "虫子"
+},
+{
+"w": "pond",
+"zh": "池塘"
+},
+{
+"w": "frog",
+"zh": "青蛙"
+},
+{
+"w": "bird",
+"zh": "鸟"
+},
+{
+"w": "nest",
+"zh": "鸟巢"
+},
+{
+"w": "moss",
+"zh": "苔藓"
+},
+{
+"w": "bush",
+"zh": "灌木"
+},
+{
+"w": "vine",
+"zh": "藤"
+},
+{
+"w": "rose",
+"zh": "玫瑰"
+},
+{
+"w": "lily",
+"zh": "百合"
+},
+{
+"w": "corn",
+"zh": "玉米"
+},
+{
+"w": "bean",
+"zh": "豆子"
+},
+{
+"w": "pea",
+"zh": "豌豆"
+},
+{
+"w": "nut",
+"zh": "坚果"
+},
+{
+"w": "oak",
+"zh": "橡树"
+},
+{
+"w": "pine",
+"zh": "松树"
+},
+{
+"w": "wind",
+"zh": "风"
+},
+{
+"w": "dew",
+"zh": "露水"
+},
+{
+"w": "mud",
+"zh": "泥"
+},
+{
+"w": "hill",
+"zh": "小山"
+},
+{
+"w": "path",
+"zh": "小路"
+},
+{
+"w": "gate",
+"zh": "门"
+},
+{
+"w": "wall",
+"zh": "墙"
+},
+{
+"w": "pot",
+"zh": "花盆"
+},
+{
+"w": "hoe",
+"zh": "锄头"
+},
+{
+"w": "rake",
+"zh": "耙子"
+},
+{
+"w": "hose",
+"zh": "水管"
+},
+{
+"w": "farm",
+"zh": "农场"
+},
+{
+"w": "barn",
+"zh": "谷仓"
+},
+{
+"w": "lamb",
+"zh": "小羊"
+},
+{
+"w": "duck",
+"zh": "鸭子"
+},
+{
+"w": "hen",
+"zh": "母鸡"
+},
+{
+"w": "egg",
+"zh": "蛋"
+},
+{
+"w": "milk",
+"zh": "牛奶"
+},
+{
+"w": "cake",
+"zh": "蛋糕"
+},
+{
+"w": "tea",
+"zh": "茶"
+},
+{
+"w": "cup",
+"zh": "杯子"
+},
+{
+"w": "map",
+"zh": "地图"
+},
+{
+"w": "kite",
+"zh": "风筝"
+},
+{
+"w": "ball",
+"zh": "球"
+},
+{
+"w": "game",
+"zh": "游戏"
+},
+{
+"w": "team",
+"zh": "队伍"
+},
+{
+"w": "goal",
+"zh": "目标"
+},
+{
+"w": "fast",
+"zh": "快的"
+},
+{
+"w": "slow",
+"zh": "慢的"
+},
+{
+"w": "calm",
+"zh": "平静的"
+},
+{
+"w": "warm",
+"zh": "温暖的"
+},
+{
+"w": "cool",
+"zh": "凉爽的"
+},
+{
+"w": "wild",
+"zh": "野生的"
+},
+{
+"w": "grow",
+"zh": "生长"
+},
+{
+"w": "dig",
+"zh": "挖"
+},
+{
+"w": "plant",
+"zh": "种植"
+}
+],
+"medium": [
+{
+"w": "garden",
+"zh": "花园"
+},
+{
+"w": "flower",
+"zh": "花"
+},
+{
+"w": "forest",
+"zh": "森林"
+},
+{
+"w": "branch",
+"zh": "树枝"
+},
+{
+"w": "petal",
+"zh": "花瓣"
+},
+{
+"w": "stem",
+"zh": "茎"
+},
+{
+"w": "grass",
+"zh": "草"
+},
+{
+"w": "daisy",
+"zh": "雏菊"
+},
+{
+"w": "tulip",
+"zh": "郁金香"
+},
+{
+"w": "maple",
+"zh": "枫树"
+},
+{
+"w": "cherry",
+"zh": "樱桃"
+},
+{
+"w": "apple",
+"zh": "苹果"
+},
+{
+"w": "lemon",
+"zh": "柠檬"
+},
+{
+"w": "melon",
+"zh": "甜瓜"
+},
+{
+"w": "carrot",
+"zh": "胡萝卜"
+},
+{
+"w": "potato",
+"zh": "土豆"
+},
+{
+"w": "tomato",
+"zh": "番茄"
+},
+{
+"w": "onion",
+"zh": "洋葱"
+},
+{
+"w": "pumpkin",
+"zh": "南瓜"
+},
+{
+"w": "bloom",
+"zh": "开花"
+},
+{
+"w": "sprout",
+"zh": "发芽"
+},
+{
+"w": "water",
+"zh": "浇水"
+},
+{
+"w": "shade",
+"zh": "树荫"
+},
+{
+"w": "sunny",
+"zh": "晴朗的"
+},
+{
+"w": "cloud",
+"zh": "云"
+},
+{
+"w": "storm",
+"zh": "暴风雨"
+},
+{
+"w": "river",
+"zh": "河流"
+},
+{
+"w": "stone",
+"zh": "石头"
+},
+{
+"w": "fence",
+"zh": "篱笆"
+},
+{
+"w": "basket",
+"zh": "篮子"
+},
+{
+"w": "ladder",
+"zh": "梯子"
+},
+{
+"w": "spring",
+"zh": "春天"
+},
+{
+"w": "summer",
+"zh": "夏天"
+},
+{
+"w": "autumn",
+"zh": "秋天"
+},
+{
+"w": "winter",
+"zh": "冬天"
+},
+{
+"w": "morning",
+"zh": "早晨"
+},
+{
+"w": "bright",
+"zh": "明亮的"
+},
+{
+"w": "green",
+"zh": "绿色"
+},
+{
+"w": "yellow",
+"zh": "黄色"
+},
+{
+"w": "purple",
+"zh": "紫色"
+},
+{
+"w": "orange",
+"zh": "橙色"
+},
+{
+"w": "silver",
+"zh": "银色"
+},
+{
+"w": "insect",
+"zh": "昆虫"
+},
+{
+"w": "beetle",
+"zh": "甲虫"
+},
+{
+"w": "spider",
+"zh": "蜘蛛"
+},
+{
+"w": "rabbit",
+"zh": "兔子"
+},
+{
+"w": "squirrel",
+"zh": "松鼠"
+},
+{
+"w": "turtle",
+"zh": "乌龟"
+},
+{
+"w": "parrot",
+"zh": "鹦鹉"
+},
+{
+"w": "honey",
+"zh": "蜂蜜"
+},
+{
+"w": "bread",
+"zh": "面包"
+},
+{
+"w": "picnic",
+"zh": "野餐"
+},
+{
+"w": "school",
+"zh": "学校"
+},
+{
+"w": "friend",
+"zh": "朋友"
+},
+{
+"w": "travel",
+"zh": "旅行"
+},
+{
+"w": "camera",
+"zh": "相机"
+},
+{
+"w": "guitar",
+"zh": "吉他"
+},
+{
+"w": "soccer",
+"zh": "足球"
+},
+{
+"w": "tennis",
+"zh": "网球"
+},
+{
+"w": "planet",
+"zh": "行星"
+},
+{
+"w": "rocket",
+"zh": "火箭"
+}
+],
+"long": [
+{
+"w": "sunlight",
+"zh": "阳光"
+},
+{
+"w": "rainbow",
+"zh": "彩虹"
+},
+{
+"w": "meadow",
+"zh": "草地"
+},
+{
+"w": "orchard",
+"zh": "果园"
+},
+{
+"w": "blossom",
+"zh": "花朵"
+},
+{
+"w": "seedling",
+"zh": "幼苗"
+},
+{
+"w": "harvest",
+"zh": "收获"
+},
+{
+"w": "weather",
+"zh": "天气"
+},
+{
+"w": "thunder",
+"zh": "雷"
+},
+{
+"w": "mountain",
+"zh": "山"
+},
+{
+"w": "valley",
+"zh": "山谷"
+},
+{
+"w": "waterfall",
+"zh": "瀑布"
+},
+{
+"w": "sunflower",
+"zh": "向日葵"
+},
+{
+"w": "dandelion",
+"zh": "蒲公英"
+},
+{
+"w": "mushroom",
+"zh": "蘑菇"
+},
+{
+"w": "butterfly",
+"zh": "蝴蝶"
+},
+{
+"w": "ladybug",
+"zh": "瓢虫"
+},
+{
+"w": "dragonfly",
+"zh": "蜻蜓"
+},
+{
+"w": "hedgehog",
+"zh": "刺猬"
+},
+{
+"w": "strawberry",
+"zh": "草莓"
+},
+{
+"w": "blueberry",
+"zh": "蓝莓"
+},
+{
+"w": "cucumber",
+"zh": "黄瓜"
+},
+{
+"w": "broccoli",
+"zh": "西兰花"
+},
+{
+"w": "greenhouse",
+"zh": "温室"
+},
+{
+"w": "scarecrow",
+"zh": "稻草人"
+},
+{
+"w": "wheelbarrow",
+"zh": "手推车"
+},
+{
+"w": "sprinkler",
+"zh": "洒水器"
+},
+{
+"w": "footprint",
+"zh": "脚印"
+},
+{
+"w": "treasure",
+"zh": "宝藏"
+},
+{
+"w": "adventure",
+"zh": "冒险"
+},
+{
+"w": "explorer",
+"zh": "探险家"
+},
+{
+"w": "journey",
+"zh": "旅程"
+},
+{
+"w": "compass",
+"zh": "指南针"
+},
+{
+"w": "lantern",
+"zh": "灯笼"
+},
+{
+"w": "festival",
+"zh": "节日"
+},
+{
+"w": "birthday",
+"zh": "生日"
+},
+{
+"w": "library",
+"zh": "图书馆"
+},
+{
+"w": "notebook",
+"zh": "笔记本"
+},
+{
+"w": "pencil",
+"zh": "铅笔"
+},
+{
+"w": "science",
+"zh": "科学"
+},
+{
+"w": "history",
+"zh": "历史"
+},
+{
+"w": "language",
+"zh": "语言"
+},
+{
+"w": "keyboard",
+"zh": "键盘"
+},
+{
+"w": "computer",
+"zh": "电脑"
+},
+{
+"w": "practice",
+"zh": "练习"
+},
+{
+"w": "champion",
+"zh": "冠军"
+},
+{
+"w": "teamwork",
+"zh": "团队合作"
+},
+{
+"w": "together",
+"zh": "一起"
+},
+{
+"w": "tomorrow",
+"zh": "明天"
+},
+{
+"w": "yesterday",
+"zh": "昨天"
+},
+{
+"w": "weekend",
+"zh": "周末"
+},
+{
+"w": "holiday",
+"zh": "假期"
+},
+{
+"w": "chocolate",
+"zh": "巧克力"
+},
+{
+"w": "sandwich",
+"zh": "三明治"
+},
+{
+"w": "elephant",
+"zh": "大象"
+},
+{
+"w": "dinosaur",
+"zh": "恐龙"
+},
+{
+"w": "penguin",
+"zh": "企鹅"
+},
+{
+"w": "dolphin",
+"zh": "海豚"
+},
+{
+"w": "kangaroo",
+"zh": "袋鼠"
+}
+]
+}

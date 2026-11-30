@@ -10,6 +10,7 @@
 :root {
   --font-ui: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   --font-display: "Archivo Black", var(--font-ui);
+  --font-typing: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --text-xs: .75rem;
   --text-sm: .875rem;
   --text-body: 1rem;
@@ -46,4 +47,16 @@
   --shadow-panel: 0 5px 0 #829aa8, inset 0 2px #fff;
   --shadow-stage: 0 8px 0 #748c9c;
   --touch-size: 2.75rem;
+  --typed-ink: #215a53;
+  --typed-fill: #dcebdc;
+  --pending-ink: #526278;
+  --cursor-ink: #163d6d;
+  --cursor-fill: #c8def6;
+  --error-ink: #983d31;
+  --error-fill: #ffe0d3;
+  --health-fill: #85bd57;
+  --health-enemy: #d57561;
+  --console-edge: #344c65;
+  --shadow-console: 0 7px 0 #263e54, inset 0 2px 0 #fff;
+  --ease-feedback: cubic-bezier(.2,.8,.2,1);
 }

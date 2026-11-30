@@ -2,13 +2,14 @@
 import { RouterView } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import SvgSprite from './components/SvgSprite.vue'
+import { screen } from './ui/screen'
 </script>
 
 <template>
   <SvgSprite />
-  <div class="screen">
+  <div class="screen" :class="screen.screen">
     <AppHeader />
-    <main class="content">
+    <main :class="screen.main">
       <RouterView />
     </main>
   </div>
@@ -21,8 +22,27 @@ import SvgSprite from './components/SvgSprite.vue'
   display: flex;
   flex-direction: column;
 }
-#app > .screen > .content {
+#app > .screen > main {
   flex: 1;
+}
+button.ready-prompt {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+p.ready-prompt {
+  opacity: 0.7;
+}
+.race-world .content {
+  background: #4e5f6e;
+}
+/* The prototype's result screen is a magic-world sample; other worlds use their own ground colour. */
+.screen.plant.result-screen .content {
+  background: #3f7449;
+}
+.screen.racing.result-screen .content {
+  background: #4e5f6e;
 }
 button.account {
   border: 0;
