@@ -2,9 +2,13 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { requireSignIn, useAccount } from '../account/auth'
+import { levelFor, rankFor, streak, totalXp } from '../progress/growth'
 import { useProgress } from '../progress/useProgress'
 
-const { totalStars, syncState, displayName } = useProgress()
+const { progress, totalStars, syncState, displayName } = useProgress()
+const level = computed(() => levelFor(totalXp(progress.value)))
+const rank = computed(() => rankFor(progress.value))
+const streakDays = computed(() => streak(progress.value))
 const route = useRoute()
 // Routes are flat, so a section stays highlighted on its sub-pages by path prefix.
 const inSection = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
@@ -36,18 +40,28 @@ const sections = [
         <svg class="player-avatar" viewBox="0 0 72 82" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <use href="#player-avatar" />
         </svg>
-        <div class="player-status">
+        <div class="player-status" :title="`Lv.${level.level} · ${level.into} / ${level.need} 经验 · ${status}`">
           <div class="player-level">
-            <strong>{{ account ? displayName : '游客' }}</strong>
-            <span>{{ status }}</span>
+            <strong>Lv.{{ level.level }}</strong>
+            <span>{{ level.into }} / {{ level.need }} XP</span>
           </div>
+          <div class="experience-track"><span :style="{ width: `${(level.into / level.need) * 100}%` }" /></div>
         </div>
+      </div>
+      <div class="rank-status" :title="rank ? `段位 ${rank.name}：最好 ${rank.wpm} WPM（准确率 ≥ 95%）` : '准确率 95% 以上完成一局后定段位'">
+        <svg viewBox="0 0 70 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#rank-badge" /></svg>
+        <span>{{ rank?.name ?? '未定段' }}</span>
       </div>
       <div class="hud-resources">
         <div class="hud-resource" :title="`${totalStars} 星`">
           <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star" /></svg>
           <strong>{{ totalStars }}</strong>
           <span>星</span>
+        </div>
+        <div class="hud-resource" :title="`连续练习 ${streakDays} 天`">
+          <svg viewBox="0 0 48 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#streak-flame" /></svg>
+          <strong>{{ streakDays }}</strong>
+          <span>天</span>
         </div>
       </div>
     </div>
@@ -62,7 +76,7 @@ const sections = [
         <span class="account-avatar">登</span>
         <span>登录</span>
       </button>
-      <RouterLink v-else class="account" to="/settings" :title="`${account.name} · 已登录`">
+      <RouterLink v-else class="account" to="/settings" :title="`${account.name} · ${status}`">
         <span class="account-avatar">{{ displayName.slice(0, 1) }}</span>
         <span>{{ displayName }}</span>
       </RouterLink>

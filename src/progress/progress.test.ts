@@ -5,7 +5,7 @@ describe('recordResult', () => {
   it('keeps the most stars and the best value of each metric', () => {
     let p = recordResult(emptyProgress(), 'plant-01', 3, { wpm: 30, accuracy: 92, mistakes: 4 })
     p = recordResult(p, 'plant-01', 2, { wpm: 34, accuracy: 90, mistakes: 6 })
-    expect(p.levels['plant-01']).toEqual({ stars: 3, best: { wpm: 34, accuracy: 92, mistakes: 4 } })
+    expect(p.levels['plant-01']).toMatchObject({ stars: 3, best: { wpm: 34, accuracy: 92, mistakes: 4 }, plays: 2 })
   })
 
   it('treats a lower finishing place as better', () => {
@@ -20,7 +20,7 @@ describe('mergeProgress', () => {
     const account = recordResult(emptyProgress(), 'plant-01', 3, { wpm: 40 })
     const guest = recordResult(recordResult(emptyProgress(), 'plant-01', 1, { wpm: 45 }), 'plant-02', 2, { wpm: 20 })
     const merged = mergeProgress(account, guest)
-    expect(merged.levels['plant-01']).toEqual({ stars: 3, best: { wpm: 45 } })
+    expect(merged.levels['plant-01']).toMatchObject({ stars: 3, best: { wpm: 45 } })
     expect(merged.levels['plant-02'].stars).toBe(2)
   })
 })

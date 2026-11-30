@@ -4,6 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import HandsGuide from '../components/HandsGuide.vue'
 import ScreenKeyboard from '../components/ScreenKeyboard.vue'
 import StarStrip from '../components/StarStrip.vue'
+import XpGain from '../components/XpGain.vue'
 import { lessonById, lessonNumber, lessonPhases, lessons, lessonStars, unitOf } from '../content/course'
 import { shiftKeys, useKeyHandler } from '../game/input'
 import { charFromEvent, directionFrom, fingerName, keyForChar, shiftSideFor } from '../game/keyboard'
@@ -11,6 +12,7 @@ import { keysBefore, KeysSession, PHASE_NAMES, type PressOutcome } from '../game
 import { levelStates } from '../game/progression'
 import { starsFor, type PlayResult } from '../game/stars'
 import { units } from '../content/course'
+import { totalXp } from '../progress/growth'
 import { useProgress } from '../progress/useProgress'
 
 const route = useRoute()
@@ -28,7 +30,7 @@ const session = shallowRef<KeysSession | null>(null)
 const feedback = ref<PressOutcome | null>(null)
 const paused = ref(false)
 const tick = ref(0)
-const result = ref<{ stars: number; play: PlayResult; previousWpm?: number } | null>(null)
+const result = ref<{ stars: number; play: PlayResult; previousWpm?: number; xp: [number, number] } | null>(null)
 const pauseDialog = ref<HTMLDialogElement | null>(null)
 
 const timer = window.setInterval(() => tick.value++, 500)
@@ -77,8 +79,9 @@ function finish(s: KeysSession) {
   const play = s.result()
   const stars = starsFor(play, lessonStars)
   const previousWpm = progress.value.levels[l.id]?.best.wpm
+  const xpBefore = totalXp(progress.value)
   record(l.id, stars, play, 'keys')
-  result.value = { stars, play, previousWpm }
+  result.value = { stars, play, previousWpm, xp: [xpBefore, totalXp(progress.value)] }
 }
 
 const nextLesson = computed(() => {
@@ -285,6 +288,7 @@ const isRecord = computed(() => {
               <p v-if="isRecord" class="record-comparison">比个人最好快 {{ (result.play.wpm ?? 0) - (result.previousWpm ?? 0) }} WPM</p>
             </div>
           </div>
+          <XpGain :before="result.xp[0]" :after="result.xp[1]" />
           <p v-if="nextStarHint" class="next-star-hint">{{ nextStarHint }}</p>
         </section>
         <section class="result-detail panel">

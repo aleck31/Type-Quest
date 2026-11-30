@@ -1,8 +1,13 @@
 import { HIGHER_IS_BETTER, type Metric, type PlayResult } from '../game/stars'
+import { RANK_MIN_ACCURACY } from './leaderboard'
 
 export interface LevelRecord {
   stars: number
   best: PlayResult
+  /** Finished plays, which earn experience. */
+  plays?: number
+  /** Best speed among plays at the leaderboard accuracy or better, which sets the rank. */
+  rankWpm?: number
 }
 
 export interface Settings {
@@ -15,6 +20,19 @@ export interface Progress {
   version: 1
   levels: Record<string, LevelRecord>
   settings: Settings
+  /** Local dates (YYYY-MM-DD) with at least one finished play, oldest first, for the daily streak. */
+  days?: string[]
+}
+
+const KEPT_DAYS = 120
+
+/** Local calendar date as YYYY-MM-DD. */
+export function dayKey(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function mergeDays(a: string[] = [], b: string[] = []): string[] {
+  return [...new Set([...a, ...b])].sort().slice(-KEPT_DAYS)
 }
 
 /** Minimal storage interface, satisfied by window.localStorage. */
@@ -47,35 +65,49 @@ function mergeBest(a: PlayResult, b: PlayResult): PlayResult {
   return merged
 }
 
+const maxOf = (a: number | undefined, b: number | undefined) => (a === undefined ? b : b === undefined ? a : Math.max(a, b))
+
+/** Combines two copies of one level's record (cache, cloud, guest), keeping the better of each value. */
 function mergeRecord(a: LevelRecord | undefined, b: LevelRecord): LevelRecord {
   if (!a) return b
-  return { stars: Math.max(a.stars, b.stars), best: mergeBest(a.best, b.best) }
+  const merged: LevelRecord = { stars: Math.max(a.stars, b.stars), best: mergeBest(a.best, b.best) }
+  const plays = maxOf(a.plays, b.plays)
+  const rankWpm = maxOf(a.rankWpm, b.rankWpm)
+  if (plays !== undefined) merged.plays = plays
+  if (rankWpm !== undefined) merged.rankWpm = rankWpm
+  return merged
 }
 
-/** Records one play, keeping the most stars and the best value of each metric. */
-export function recordResult(progress: Progress, levelId: string, stars: number, result: PlayResult): Progress {
-  return {
-    ...progress,
-    levels: { ...progress.levels, [levelId]: mergeRecord(progress.levels[levelId], { stars, best: { ...result } }) },
-  }
+/** Records one finished play: keeps the most stars and the best value of each metric, counts the play and the day. */
+export function recordResult(progress: Progress, levelId: string, stars: number, result: PlayResult, now = new Date()): Progress {
+  const previous = progress.levels[levelId]
+  const qualified = result.wpm !== undefined && (result.accuracy ?? 0) >= RANK_MIN_ACCURACY ? result.wpm : undefined
+  const record = mergeRecord(previous, { stars, best: { ...result } })
+  record.plays = (previous?.plays ?? (previous ? 1 : 0)) + 1
+  const rankWpm = maxOf(previous?.rankWpm, qualified)
+  if (rankWpm !== undefined) record.rankWpm = rankWpm
+  return { ...progress, levels: { ...progress.levels, [levelId]: record }, days: mergeDays(progress.days, [dayKey(now)]) }
 }
 
 /** Merges `other` into `base` level by level, keeping the better record; settings come from `base`. */
 export function mergeProgress(base: Progress, other: Progress): Progress {
   const levels = { ...base.levels }
   for (const [id, record] of Object.entries(other.levels)) levels[id] = mergeRecord(levels[id], record)
-  return { ...base, levels }
+  const days = mergeDays(base.days, other.days)
+  return { ...base, levels, ...(days.length ? { days } : {}) }
 }
 
 /** Parses stored data; anything unreadable or from an unknown version starts fresh. */
 export function migrate(raw: unknown): Progress {
   if (typeof raw !== 'object' || raw === null || (raw as { version?: unknown }).version !== 1) return emptyProgress()
   const data = raw as Partial<Progress>
-  return {
+  const progress: Progress = {
     version: 1,
     levels: typeof data.levels === 'object' && data.levels !== null ? data.levels : {},
     settings: { ...emptyProgress().settings, ...data.settings },
   }
+  if (Array.isArray(data.days)) progress.days = data.days.filter((d): d is string => typeof d === 'string')
+  return progress
 }
 
 export function loadProgress(store: KeyValueStore, userId?: string): Progress {

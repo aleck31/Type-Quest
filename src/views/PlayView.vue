@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, shallowRef, watch, type Component } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import StarStrip from '../components/StarStrip.vue'
+import XpGain from '../components/XpGain.vue'
 import DefenseGame from '../components/games/DefenseGame.vue'
 import KeysGame from '../components/games/KeysGame.vue'
 import PassageGame from '../components/games/PassageGame.vue'
@@ -13,6 +14,7 @@ import { keyZones, practiceLevel, practiceModes } from '../content/practice'
 import type { Mode } from '../content/types'
 import { useKeyHandler } from '../game/input'
 import { starsFor, type PlayResult, type StarRules } from '../game/stars'
+import { totalXp } from '../progress/growth'
 import { useProgress } from '../progress/useProgress'
 import { useScreen } from '../ui/screen'
 
@@ -83,7 +85,7 @@ const runId = ref(0)
 const playing = shallowRef<AdventureLevel | null>(null)
 const gameRef = shallowRef<GameHandle | null>(null)
 const pauseDialog = ref<HTMLDialogElement | null>(null)
-const result = ref<{ stars: number; play: PlayResult; previous?: PlayResult } | null>(null)
+const result = ref<{ stars: number; play: PlayResult; previous?: PlayResult; xp: [number, number] } | null>(null)
 
 // Clock that stops while paused, so pauses change neither speed nor timers.
 let pausedTotal = 0
@@ -152,8 +154,9 @@ function finish(play: PlayResult) {
   const l = playing.value!
   const stars = practice.value ? 0 : starsFor(play, l.stars as StarRules)
   const previous = progress.value.levels[l.id]?.best
+  const xpBefore = totalXp(progress.value)
   record(l.id, stars, play, l.mode)
-  result.value = { stars, play, previous }
+  result.value = { stars, play, previous, xp: [xpBefore, totalXp(progress.value)] }
   stage.value = 'result'
 }
 
@@ -337,6 +340,7 @@ const bestText = computed(() => {
               </template>
             </div>
           </div>
+          <XpGain :before="result.xp[0]" :after="result.xp[1]" />
           <p v-if="nextStarHint" class="next-star-hint">{{ nextStarHint }}</p>
         </section>
         <section class="result-detail panel">
