@@ -6,17 +6,18 @@
 
 ## 开发
 
-需要 Node.js 24+，推荐 26 LTS。
+需要 Node.js 24+，推荐 26 LTS。前端读取 `amplify_outputs.json` 里的登录与数据接口配置：首次开发先按 `docs/DEPLOYMENT.md` 设好环境变量，用 `npx ampx sandbox` 部署个人后端并生成这个文件。
 
 ```bash
 npm install
 npm run dev          # 开发服务器（仅本机访问）
 npm test             # 单元测试（Vitest）
+npm run test:e2e     # 端到端测试（Playwright，使用本机 Chrome）
 npm run typecheck    # 类型检查（vue-tsc）
 npm run build        # 构建到 dist/
 ```
 
-技术栈：Vite + Vue 3 + TypeScript。练习内容和玩法配置在 `src/content/`。
+技术栈：Vite + Vue 3 + TypeScript，后端是 Amplify Gen 2（`amplify/`）。课程、关卡、词库和短文在 `src/content/`，各玩法的规则在 `src/game/modes/`。
 
 ## 许可证
 
