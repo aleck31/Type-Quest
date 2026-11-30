@@ -1,14 +1,22 @@
 version: 1
-frontend:
+backend:
   phases:
     preBuild:
       commands:
-        # Node 26 is the Active LTS line (supported until 2029-04); its binary needs libatomic,
-        # which the Amazon Linux 2023 build image lacks
+        # Node 26 is the Active LTS line (supported until 2029-04); its binary needs libatomic, which the Amazon Linux 2023 build image lacks
         - sudo dnf install -y libatomic
         - nvm install 26 --skip-default-packages
         - node --version
         - npm ci
+    build:
+      commands:
+        # Deploys amplify/ for this branch and writes amplify_outputs.json for the frontend build
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 26
     build:
       commands:
         - npm run build

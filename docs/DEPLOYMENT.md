@@ -1,6 +1,8 @@
 # 部署指南（v3）
 
-`npm run build` 生成纯静态站点到 `dist/`，可放到任何支持 HTTPS 的静态托管。正式环境计划使用 Amplify Gen 2：Amplify Hosting 从 GitHub `main` 构建前端，登录与进度同步由同一仓库的 `amplify/` 后端提供（尚未接入）。
+`npm run build` 生成纯静态站点到 `dist/`，可放到任何支持 HTTPS 的静态托管。正式环境使用 Amplify Gen 2：Amplify Hosting 从 GitHub `main` 构建，`amplify.yml` 先用 `ampx pipeline-deploy` 部署 `amplify/` 后端（进度同步与排行榜的 Amplify Data），再构建前端。登录用已有的 Cognito user pool，其 ID 通过 Amplify 应用环境变量 `TQ_REGION`、`TQ_USER_POOL_ID`、`TQ_USER_POOL_CLIENT_ID`、`TQ_OAUTH_DOMAIN` 提供；构建角色需要 `AmplifyBackendDeployFullAccess`。
+
+本地开发时，在 shell 里设好同样的变量，用 `npx ampx sandbox` 部署个人后端并生成 `amplify_outputs.json`。
 
 本地预览构建结果：
 

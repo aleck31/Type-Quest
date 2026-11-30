@@ -1,17 +1,83 @@
-import { computed, shallowRef } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
+import { onAccountChange, type Account } from '../account/auth'
 import type { PlayResult } from '../game/stars'
-import { loadProgress, recordResult, saveProgress, type Progress } from './progress'
+import { loadCloudProgress, saveCloudProgress, submitScore } from './cloud'
+import { emptyProgress, loadProgress, mergeProgress, recordResult, saveProgress, type Progress } from './progress'
 
-// One progress instance for the whole app. Signed-in sync replaces the guest slot once auth lands.
+// One progress instance for the whole app: the guest slot until someone signs in, then that account's progress.
 const progress = shallowRef<Progress>(loadProgress(localStorage))
+const current = shallowRef<Account | null>(null)
+const syncState = ref<'local' | 'syncing' | 'synced' | 'offline'>('local')
+let recordId: string | undefined
+// Writing before the cloud copy is loaded would create a second record, so pushes wait for a successful load.
+let cloudLoaded = false
+let pushing: Promise<void> = Promise.resolve()
+
+function pushCloud(): Promise<void> {
+  // Serialized so two quick results cannot both create the first record.
+  pushing = pushing.then(async () => {
+    if (!current.value || !cloudLoaded) return
+    try {
+      recordId = await saveCloudProgress(recordId, progress.value)
+      syncState.value = 'synced'
+    } catch (error) {
+      // The local cache keeps the result; the next push sends it again.
+      console.warn('Progress sync failed', error)
+      syncState.value = 'offline'
+    }
+  })
+  return pushing
+}
+
+async function attach(account: Account): Promise<void> {
+  current.value = account
+  syncState.value = 'syncing'
+  const cached = loadProgress(localStorage, account.id)
+  const guest = loadProgress(localStorage)
+  let merged = mergeProgress(cached, guest)
+  try {
+    const cloud = await loadCloudProgress(account.id)
+    recordId = cloud.recordId
+    cloudLoaded = true
+    merged = mergeProgress(mergeProgress(cloud.progress, cached), guest)
+  } catch (error) {
+    // The next recorded result retries the load.
+    console.warn('Could not load cloud progress', error)
+    syncState.value = 'offline'
+  }
+  progress.value = merged
+  saveProgress(localStorage, merged, account.id)
+  // Guest progress now belongs to this account; clear it so another account does not absorb it too.
+  saveProgress(localStorage, emptyProgress())
+  await pushCloud()
+}
+
+onAccountChange((account) => {
+  if (account && account.id !== current.value?.id) void attach(account)
+  if (!account && current.value) {
+    current.value = null
+    recordId = undefined
+    cloudLoaded = false
+    progress.value = loadProgress(localStorage)
+    syncState.value = 'local'
+  }
+})
 
 export function useProgress() {
   return {
     progress: computed(() => progress.value),
+    syncState: computed(() => syncState.value),
     totalStars: computed(() => Object.values(progress.value.levels).reduce((sum, r) => sum + r.stars, 0)),
-    record(levelId: string, stars: number, result: PlayResult): void {
+    record(levelId: string, stars: number, result: PlayResult, mode: string): void {
       progress.value = recordResult(progress.value, levelId, stars, result)
-      saveProgress(localStorage, progress.value)
+      saveProgress(localStorage, progress.value, current.value?.id)
+      const account = current.value
+      if (!account) return
+      if (cloudLoaded) void pushCloud()
+      else void attach(account)
+      void submitScore({ mode, levelId, displayName: account.name, wpm: result.wpm, accuracy: result.accuracy }).catch(
+        (error) => console.warn('Score was not submitted', error),
+      )
     },
   }
 }

@@ -1,8 +1,16 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useAccount } from '../account/auth'
 import { useProgress } from '../progress/useProgress'
 
-const { totalStars } = useProgress()
+const { totalStars, syncState } = useProgress()
+const { account, signIn, signOut } = useAccount()
+
+const status = computed(() => {
+  if (!account.value) return '进度存在本机'
+  return { local: '进度存在本机', syncing: '正在同步…', synced: '进度已同步', offline: '暂未同步，已存本机' }[syncState.value]
+})
 
 const sections = [
   { to: '/teaching', label: '教学' },
@@ -27,8 +35,8 @@ const sections = [
         </svg>
         <div class="player-status">
           <div class="player-level">
-            <strong>游客</strong>
-            <span>进度存在本机</span>
+            <strong>{{ account?.name ?? '游客' }}</strong>
+            <span>{{ status }}</span>
           </div>
         </div>
       </div>
@@ -39,6 +47,16 @@ const sections = [
           <span>星</span>
         </div>
       </div>
+    </div>
+    <div class="header-tools">
+      <button v-if="!account" class="account" type="button" title="登录后进度保存到账号" @click="signIn()">
+        <span class="account-avatar">登</span>
+        <span>登录</span>
+      </button>
+      <button v-else class="account" type="button" :title="`${account.name} · 退出登录`" @click="signOut()">
+        <span class="account-avatar">{{ account.name.slice(0, 1) }}</span>
+        <span>退出</span>
+      </button>
     </div>
   </header>
 </template>

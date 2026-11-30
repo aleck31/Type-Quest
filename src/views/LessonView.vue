@@ -77,7 +77,7 @@ function finish(s: KeysSession) {
   const play = s.result()
   const stars = starsFor(play, lessonStars)
   const previousWpm = progress.value.levels[l.id]?.best.wpm
-  record(l.id, stars, play)
+  record(l.id, stars, play, 'keys')
   result.value = { stars, play, previousWpm }
 }
 

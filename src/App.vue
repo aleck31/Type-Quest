@@ -24,4 +24,11 @@ import SvgSprite from './components/SvgSprite.vue'
 #app > .screen > .content {
   flex: 1;
 }
+button.account {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
 </style>
