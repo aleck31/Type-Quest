@@ -92,6 +92,17 @@ export function wordsFor(pools: readonly string[], count: number, seed: string):
   return out
 }
 
+/** Endless word supply for defense: shuffled pools, preferring words whose first letter is not already on the field. */
+export function wordPicker(pools: readonly string[], rand: () => number = Math.random): (avoid: Set<string>) => string {
+  const all = pools.flatMap((p) => plantWords[p as PoolName] ?? []).map((e) => e.w)
+  let bag: string[] = []
+  return (avoid) => {
+    if (bag.length === 0) bag = [...all].sort(() => rand() - 0.5)
+    const i = bag.findIndex((w) => !avoid.has(w[0]))
+    return bag.splice(i >= 0 ? i : 0, 1)[0]
+  }
+}
+
 /** What finishing the level means, in the words of its mode. */
 function completionText(level: AdventureLevel): string {
   const p = level.params

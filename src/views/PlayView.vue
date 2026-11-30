@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, shallowRef, watch, type Component } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import StarStrip from '../components/StarStrip.vue'
+import DefenseGame from '../components/games/DefenseGame.vue'
 import WordGame from '../components/games/WordGame.vue'
 import { levelNumber, MODE_NAMES, starTexts, worldById, worlds, worldStatus, type AdventureLevel } from '../content/adventure'
 import type { Mode } from '../content/types'
@@ -14,7 +15,7 @@ export interface GameHandle {
   onKey(e: KeyboardEvent): boolean
 }
 
-const GAMES: Partial<Record<Mode, Component>> = { words: WordGame }
+const GAMES: Partial<Record<Mode, Component>> = { words: WordGame, defense: DefenseGame }
 const SHELLS: Record<Mode, string> = { keys: '', words: 'word-shell', defense: 'defense-shell', spell: 'spell-shell', passage: 'passage-shell', race: 'race-shell' }
 
 const route = useRoute()
