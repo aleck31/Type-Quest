@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { useAccount } from '../account/auth'
+import { requireSignIn, useAccount } from '../account/auth'
 import { useProgress } from '../progress/useProgress'
 
 const { totalStars, syncState, displayName } = useProgress()
@@ -11,7 +11,7 @@ const inSection = (to: string) => route.path === to || route.path.startsWith(`${
 const { account, signIn } = useAccount()
 
 const status = computed(() => {
-  if (!account.value) return '进度存在本机'
+  if (!account.value) return requireSignIn ? '请先登录' : '进度存在本机'
   return { local: '进度存在本机', syncing: '正在同步…', synced: '进度已同步', offline: '暂未同步，已存本机' }[syncState.value]
 })
 

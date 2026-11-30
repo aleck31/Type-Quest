@@ -6,6 +6,9 @@ import outputs from '../../amplify_outputs.json'
 
 Amplify.configure(outputs)
 
+/** Guest play is on unless the deployment sets VITE_REQUIRE_SIGN_IN=1; then every page asks for sign-in first. */
+export const requireSignIn = import.meta.env.VITE_REQUIRE_SIGN_IN === '1'
+
 export interface Account {
   id: string
   name: string

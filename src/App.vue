@@ -2,8 +2,12 @@
 import { RouterView } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import KeyboardNotice from './components/KeyboardNotice.vue'
+import SignInGate from './components/SignInGate.vue'
 import SvgSprite from './components/SvgSprite.vue'
+import { requireSignIn, useAccount } from './account/auth'
 import { screen } from './ui/screen'
+
+const { account } = useAccount()
 </script>
 
 <template>
@@ -12,7 +16,8 @@ import { screen } from './ui/screen'
     <AppHeader />
     <KeyboardNotice />
     <main :class="screen.main">
-      <RouterView />
+      <SignInGate v-if="requireSignIn && !account" />
+      <RouterView v-else />
     </main>
   </div>
 </template>
