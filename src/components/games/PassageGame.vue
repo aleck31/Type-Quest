@@ -39,7 +39,11 @@ const view = computed(() => {
   const wpm = session.stats.wpm
   const started = session.stats.elapsedMs > 0
   const diff = wpm - params.targetWpm
+  // The pace car drives at the target speed from the first keystroke; staying ahead of it means meeting the target.
+  const paceChars = (session.stats.elapsedMs * params.targetWpm * 5) / 60000
   return {
+    progress: typed / total,
+    paceProgress: Math.min(1, paceChars / total),
     left: clockText(session.leftMs),
     wpm,
     accuracy: session.stats.accuracy,
@@ -85,6 +89,22 @@ defineExpose({ onKey })
     <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-passage" /></svg> 在时限内打完短文</span>
     <span>目标 <b>{{ params.targetWpm }} WPM</b> · 准确率 <b>95%</b></span>
   </div>
+  <div class="pace-track" aria-hidden="true">
+    <span class="pace-start">起点</span>
+    <span class="pace-finish">终点</span>
+    <div class="pace-lane">
+      <div class="pace-car ghost" :style="{ left: `calc(3% + ${view.paceProgress} * 86%)` }">
+        <svg viewBox="0 0 100 160"><use href="#race-car-body" /></svg>
+        <span>配速车 {{ params.targetWpm }} WPM</span>
+      </div>
+    </div>
+    <div class="pace-lane">
+      <div class="pace-car player" :style="{ left: `calc(3% + ${view.progress} * 86%)` }">
+        <svg viewBox="0 0 100 160"><use href="#race-car-body" /></svg>
+        <span>你</span>
+      </div>
+    </div>
+  </div>
   <section class="typing-console passage-console">
     <div class="console-heading">
       <strong>{{ view.typed === 0 ? '打出第一个字母开始计时' : '保持节奏，继续输入' }}</strong>
@@ -103,3 +123,94 @@ defineExpose({ onKey })
   </div>
   <div class="game-foot"><span>绿底为已打 · 下划线为当前 · 红框为错误</span><span><kbd>Esc</kbd> 暂停</span></div>
 </template>
+
+<style scoped>
+.pace-track {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.55rem 0;
+  border: 3px solid #344c65;
+  border-radius: 0.8rem;
+  background:
+    repeating-linear-gradient(90deg, #ca5441 0 18px, #f6edd2 18px 36px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #ca5441 0 18px, #f6edd2 18px 36px) bottom / 100% 6px no-repeat,
+    #465768;
+  box-shadow: 0 6px 0 #263e54;
+  overflow: hidden;
+}
+.pace-lane {
+  position: relative;
+  height: 2.4rem;
+  border-bottom: 2px dashed #d4dbc966;
+}
+.pace-lane:last-child {
+  border-bottom: 0;
+}
+.pace-start,
+.pace-finish {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  color: #20344f;
+  z-index: 1;
+}
+.pace-start {
+  left: 0;
+  background: #fff7db;
+}
+.pace-finish {
+  right: 0;
+  background: repeating-conic-gradient(#20344f 0 25%, #fff7db 0 50%) 0 0 / 12px 12px;
+  color: transparent;
+}
+.pace-car {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transform: translate(0, -50%);
+  transition: left 0.15s linear;
+  white-space: nowrap;
+  z-index: 2;
+}
+.pace-car svg {
+  width: 2.1rem;
+  height: 3.4rem;
+  transform: rotate(90deg);
+  margin: 0 0.6rem;
+}
+.pace-car span {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid #526278;
+  border-radius: 0.35rem;
+  background: #fff8e4;
+  color: #20344f;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.pace-car.player {
+  --car-color: #d64f3c;
+}
+.pace-car.player span {
+  background: #f9d77d;
+  border: 2px solid #6e4d2b;
+}
+.pace-car.ghost {
+  --car-color: #e7b64e;
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pace-car {
+    transition: none;
+  }
+}
+</style>
