@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
+import KeyboardNotice from './components/KeyboardNotice.vue'
 import SvgSprite from './components/SvgSprite.vue'
 import { screen } from './ui/screen'
 </script>
@@ -9,6 +10,7 @@ import { screen } from './ui/screen'
   <SvgSprite />
   <div class="screen" :class="screen.screen">
     <AppHeader />
+    <KeyboardNotice />
     <main :class="screen.main">
       <RouterView />
     </main>
