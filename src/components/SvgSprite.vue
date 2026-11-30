@@ -63,7 +63,7 @@
 <use href="#game-tree" x="38" y="154" width="170" height="260"></use><use href="#game-tree" x="1089" y="237" width="139" height="215"></use>
 <path d="m15 620 28-74 25 56 15-48 34 66m971 20 32-88 29 73 28-91 32 106" fill="#296a42"></path>
 <g fill="#e5d583"><circle cx="218" cy="315" r="4"></circle><circle cx="228" cy="306" r="3"></circle><circle cx="700" cy="484" r="3"></circle><circle cx="713" cy="475" r="4"></circle></g>
-<use href="#acorn" x="128" y="470" width="62" height="74"></use>
+<use href="#acorn" x="128" y="470" width="62" height="74" style="display: var(--stage-mascot, inline)"></use>
 </symbol>
 <symbol id="magic-stage" viewBox="0 0 1200 640">
 <rect width="1200" height="640" fill="url(#magic-sky)"></rect><circle cx="190" cy="103" r="150" fill="url(#rune-light)"></circle><circle cx="190" cy="103" r="55" fill="#e8dfbd"></circle><circle cx="210" cy="87" r="50" fill="#373054"></circle>

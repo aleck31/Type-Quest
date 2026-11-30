@@ -54,6 +54,10 @@ const { account } = useAccount()
 .ready-screen .ready-shell {
   width: 100%;
 }
+/* The plant scene's acorn mascot decorates menus and ready screens; behind a game it would sit outside the play area. */
+.game-shell {
+  --stage-mascot: none;
+}
 /* Shortcut labels inside links and headings. */
 .back-link kbd,
 .text-link kbd {
