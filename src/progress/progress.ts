@@ -7,6 +7,8 @@ export interface LevelRecord {
 
 export interface Settings {
   sound: boolean
+  /** Name shown on the leaderboard; falls back to the account name. */
+  nickname?: string
 }
 
 export interface Progress {

@@ -12,15 +12,22 @@ export const schema = a.schema({
     .secondaryIndexes((index) => [index('owner')])
     .authorization((allow) => [allow.owner('oidc').identityClaim('sub')]),
 
-  // Leaderboard entries: written by their owner, readable by every signed-in player.
+  // Weekly leaderboard: one record per player, mode and ISO week, holding that week's best qualifying speed.
+  // `board` is "<mode>#<week>"; the owner field stays private so other players never see a user's ID.
   Score: a
     .model({
+      owner: a.string().authorization((allow) => [allow.owner('oidc').identityClaim('sub').to(['read', 'delete'])]),
+      board: a.string().required(),
       mode: a.string().required(),
-      levelId: a.string(),
+      week: a.string().required(),
       displayName: a.string().required(),
-      wpm: a.float(),
-      accuracy: a.float(),
+      wpm: a.float().required(),
+      accuracy: a.float().required(),
     })
+    .secondaryIndexes((index) => [
+      index('board').sortKeys(['wpm']).queryField('listScoresByBoard'),
+      index('owner').sortKeys(['board']).queryField('listScoresByOwner'),
+    ])
     .authorization((allow) => [allow.owner('oidc').identityClaim('sub'), allow.authenticated('oidc').to(['read'])]),
 })
 

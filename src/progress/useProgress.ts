@@ -63,8 +63,12 @@ onAccountChange((account) => {
   }
 })
 
+/** The name shown on the leaderboard: the player's nickname, else their account name. */
+const displayName = computed(() => progress.value.settings.nickname || current.value?.name || '')
+
 export function useProgress() {
   return {
+    displayName,
     progress: computed(() => progress.value),
     syncState: computed(() => syncState.value),
     totalStars: computed(() => Object.values(progress.value.levels).reduce((sum, r) => sum + r.stars, 0)),
@@ -75,9 +79,15 @@ export function useProgress() {
       if (!account) return
       if (cloudLoaded) void pushCloud()
       else void attach(account)
-      void submitScore({ mode, levelId, displayName: account.name, wpm: result.wpm, accuracy: result.accuracy }).catch(
-        (error) => console.warn('Score was not submitted', error),
+      if (result.wpm === undefined || result.accuracy === undefined) return
+      void submitScore(account.id, { mode, displayName: displayName.value, wpm: result.wpm, accuracy: result.accuracy }).catch((error) =>
+        console.warn('Score was not submitted', error),
       )
+    },
+    setNickname(nickname: string): void {
+      progress.value = { ...progress.value, settings: { ...progress.value.settings, nickname } }
+      saveProgress(localStorage, progress.value, current.value?.id)
+      void pushCloud()
     },
   }
 }
