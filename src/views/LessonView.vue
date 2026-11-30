@@ -100,6 +100,7 @@ useKeyHandler((e) => {
   if (result.value) {
     if (e.key === 'Enter') goNext()
     else if (e.key.toLowerCase() === 'r') start()
+    else if (e.key === 'Escape') router.push('/teaching')
     else return false
     return true
   }
@@ -111,6 +112,9 @@ useKeyHandler((e) => {
     if (e.key.toLowerCase() === 'r') {
       pauseDialog.value?.close()
       start()
+    } else if (e.key.toLowerCase() === 'q') {
+      pauseDialog.value?.close()
+      router.push('/teaching')
     }
     return true
   }
@@ -267,7 +271,7 @@ const isRecord = computed(() => {
 
     <template v-else>
       <RouterLink class="back-link" to="/teaching">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回教学
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回教学<kbd>Esc</kbd>
       </RouterLink>
       <div class="result-layout">
         <section class="result-summary panel">
@@ -318,7 +322,7 @@ const isRecord = computed(() => {
             <button class="button secondary" type="button" @click="start">再练一次<kbd>R</kbd></button>
           </div>
           <div class="result-return">
-            <RouterLink class="text-link" to="/teaching">返回教学</RouterLink>
+            <RouterLink class="text-link" to="/teaching">返回教学<kbd>Esc</kbd></RouterLink>
           </div>
         </section>
       </div>
@@ -335,7 +339,7 @@ const isRecord = computed(() => {
         <div class="pause-actions">
           <button class="button" type="button" @click="setPaused(false)">继续 <kbd>Esc</kbd></button>
           <button class="button secondary" type="button" @click="pauseDialog?.close(); start()">重新开始 <kbd>R</kbd></button>
-          <RouterLink class="text-link" to="/teaching">返回教学</RouterLink>
+          <RouterLink class="text-link" to="/teaching">返回教学<kbd>Q</kbd></RouterLink>
         </div>
       </section>
     </dialog>

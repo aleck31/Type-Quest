@@ -152,6 +152,11 @@ function setPaused(value: boolean) {
   }
 }
 
+function quit() {
+  if (paused.value) setPaused(false)
+  router.push(entry.value!.back.to)
+}
+
 function restart() {
   if (paused.value) setPaused(false)
   start()
@@ -190,13 +195,15 @@ useKeyHandler((e) => {
       zone.value = keyZones[Number(e.key) - 1].id
       return true
     }
-    if (e.key !== ' ' && e.key !== 'Enter') return false
-    start()
+    if (e.key === 'Escape') router.push(entry.value!.back.to)
+    else if (e.key === ' ' || e.key === 'Enter') start()
+    else return false
     return true
   }
   if (stage.value === 'result') {
     if (e.key === 'Enter') goNext()
     else if (e.key.toLowerCase() === 'r') start()
+    else if (e.key === 'Escape') router.push(entry.value!.back.to)
     else return false
     return true
   }
@@ -206,6 +213,7 @@ useKeyHandler((e) => {
   }
   if (paused.value) {
     if (e.key.toLowerCase() === 'r') restart()
+    else if (e.key.toLowerCase() === 'q') quit()
     return true
   }
   return gameRef.value?.onKey(e) ?? false
@@ -306,7 +314,7 @@ const bestText = computed(() => {
             <div>暂停<strong>Esc</strong></div>
           </div>
           <button class="ready-prompt" type="button" @click="start">按 <kbd>空格</kbd> 开始 <span class="muted">或 Enter</span></button>
-          <RouterLink class="text-link" :to="entry.back.to">{{ entry.world ? '返回世界挑关' : '返回自由练习' }}</RouterLink>
+          <RouterLink class="text-link" :to="entry.back.to">{{ entry.world ? '返回世界挑关' : '返回自由练习' }}<kbd>Esc</kbd></RouterLink>
         </section>
       </div>
     </div>
@@ -326,7 +334,7 @@ const bestText = computed(() => {
 
     <template v-else-if="stage === 'result' && result">
       <RouterLink class="back-link" :to="entry.back.to">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回{{ entry.back.label }}
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回{{ entry.back.label }}<kbd>Esc</kbd>
       </RouterLink>
       <div class="result-layout">
         <section class="result-summary panel">
@@ -378,7 +386,7 @@ const bestText = computed(() => {
             <button class="button" :class="{ secondary: next }" type="button" @click="start">再玩一次<kbd>{{ practice ? 'Enter' : 'R' }}</kbd></button>
           </div>
           <div class="result-return">
-            <RouterLink class="text-link" :to="entry.back.to">返回{{ entry.back.label }}</RouterLink>
+            <RouterLink class="text-link" :to="entry.back.to">返回{{ entry.back.label }}<kbd>Esc</kbd></RouterLink>
           </div>
         </section>
       </div>
@@ -395,7 +403,7 @@ const bestText = computed(() => {
         <div class="pause-actions">
           <button class="button" type="button" @click="setPaused(false)">继续 <kbd>Esc</kbd></button>
           <button class="button secondary" type="button" @click="restart">重新开始 <kbd>R</kbd></button>
-          <RouterLink class="text-link" :to="entry.back.to">返回{{ entry.back.label }}</RouterLink>
+          <button class="text-link" type="button" @click="quit">返回{{ entry.back.label }}<kbd>Q</kbd></button>
         </div>
       </section>
     </dialog>

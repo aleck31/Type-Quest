@@ -1,10 +1,19 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { practiceId, practiceModes } from '../content/practice'
 import type { Mode } from '../content/types'
+import { useKeyHandler } from '../game/input'
 import { useProgress } from '../progress/useProgress'
 
 const { progress } = useProgress()
+const router = useRouter()
+
+useKeyHandler((e) => {
+  const i = Number(e.key) - 1
+  if (!(i >= 0 && i < practiceModes.length)) return false
+  router.push(`/practice/${practiceModes[i].mode}`)
+  return true
+})
 
 const ART: Record<Mode, string> = {
   keys: 'mode-keys',
@@ -28,7 +37,7 @@ function best(mode: Mode): string {
   <div class="page-heading">
     <div>
       <h1>自由练习</h1>
-      <p>六种玩法，直接开始。</p>
+      <p>六种玩法，按 <kbd>1</kbd>–<kbd>6</kbd> 直接开始。</p>
     </div>
     <span class="chip">游客可玩</span>
   </div>
@@ -40,7 +49,7 @@ function best(mode: Mode): string {
         <svg class="mode-emblem" viewBox="0 0 96 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use :href="`#${ART[m.mode]}`" /></svg>
       </div>
       <div class="practice-mode-body">
-        <h3>{{ m.name }}</h3>
+        <h3><kbd>{{ practiceModes.indexOf(m) + 1 }}</kbd> {{ m.name }}</h3>
         <p>{{ m.description }}</p>
         <div class="practice-best">
           <span>本机最好</span><strong>{{ best(m.mode) }}</strong>

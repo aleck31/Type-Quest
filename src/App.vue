@@ -54,6 +54,22 @@ const { account } = useAccount()
 .ready-screen .ready-shell {
   width: 100%;
 }
+/* Shortcut labels inside links and headings. */
+.back-link kbd,
+.text-link kbd {
+  margin-left: 0.4rem;
+}
+.lobby-label kbd,
+.leaderboard-toolbar kbd {
+  min-width: 1.3rem;
+  margin: 0 0.1rem;
+}
+button.text-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
 button.ready-prompt {
   width: 100%;
   font: inherit;

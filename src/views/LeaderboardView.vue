@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { useAccount } from '../account/auth'
 import { practiceModes } from '../content/practice'
 import type { Mode } from '../content/types'
 import { loadBoard, type Board } from '../progress/cloud'
 import { RANK_MIN_ACCURACY, weekRange } from '../progress/leaderboard'
+import { useKeyHandler } from '../game/input'
+import { goBack } from '../ui/back'
 import { useScreen } from '../ui/screen'
 
 useScreen(() => ({ screen: 'extension-screen', main: 'lobby-shell leaderboard-shell' }))
 
 const { account, ready, signIn } = useAccount()
+const router = useRouter()
 const ICONS: Record<Mode, string> = { keys: 'i-keyboard', words: 'i-word', defense: 'i-sprout', spell: 'i-magic', passage: 'i-passage', race: 'i-car' }
 const mode = ref<Mode>('words')
 const board = ref<Board | null>(null)
@@ -32,6 +35,15 @@ async function load() {
   }
 }
 watch([mode, () => account.value?.id], load, { immediate: true })
+
+useKeyHandler((e) => {
+  const i = practiceModes.findIndex((m) => m.mode === mode.value)
+  if (e.key === 'ArrowLeft') mode.value = practiceModes[(i + practiceModes.length - 1) % practiceModes.length].mode
+  else if (e.key === 'ArrowRight') mode.value = practiceModes[(i + 1) % practiceModes.length].mode
+  else if (e.key === 'Escape') goBack(router)
+  else return false
+  return true
+})
 
 const ownInTop = computed(() => !!board.value?.own && board.value.rows.some((r) => r.id === board.value!.own!.id))
 const gap = computed(() => {
@@ -79,7 +91,7 @@ function when(iso: string): string {
     </div>
     <div class="leaderboard-toolbar">
       <span>全部玩家 · 冒险与自由练习都计入</span>
-      <span>按速度排名 · 准确率 ≥ {{ RANK_MIN_ACCURACY }}%</span>
+      <span>按速度排名 · 准确率 ≥ {{ RANK_MIN_ACCURACY }}% · <kbd>←</kbd><kbd>→</kbd> 切换玩法 · <kbd>Esc</kbd> 返回</span>
     </div>
 
     <div v-if="!ready" class="leaderboard-empty">正在确认登录状态…</div>
