@@ -84,6 +84,14 @@ export function useProgress() {
         console.warn('Score was not submitted', error),
       )
     },
+    /** Marks lessons as passed with one star, keeping any better record; used by the placement test. */
+    markPassed(levelIds: string[]): void {
+      for (const id of levelIds) {
+        if ((progress.value.levels[id]?.stars ?? 0) < 1) progress.value = recordResult(progress.value, id, 1, { completed: 1 })
+      }
+      saveProgress(localStorage, progress.value, current.value?.id)
+      void pushCloud()
+    },
     setNickname(nickname: string): void {
       progress.value = { ...progress.value, settings: { ...progress.value.settings, nickname } }
       saveProgress(localStorage, progress.value, current.value?.id)

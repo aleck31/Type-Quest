@@ -5,6 +5,7 @@ export const router = createRouter({
   routes: [
     { path: '/', redirect: '/adventure' },
     { path: '/teaching', name: 'teaching', component: () => import('./views/TeachingView.vue') },
+    { path: '/teaching/placement', name: 'placement', component: () => import('./views/PlacementView.vue') },
     { path: '/teaching/:lessonId', name: 'lesson', component: () => import('./views/LessonView.vue') },
     { path: '/adventure', name: 'adventure', component: () => import('./views/AdventureView.vue') },
     { path: '/adventure/:worldId', name: 'world', component: () => import('./views/WorldView.vue') },

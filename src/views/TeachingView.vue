@@ -5,6 +5,7 @@ import ScreenKeyboard from '../components/ScreenKeyboard.vue'
 import StarStrip from '../components/StarStrip.vue'
 import { keysLabel, learnedKeys, lessonNumber, lessons, units, unitOf } from '../content/course'
 import { useKeyHandler } from '../game/input'
+import { PLACEMENT_ID } from '../game/modes/placement'
 import { levelStates } from '../game/progression'
 import { useProgress } from '../progress/useProgress'
 
@@ -21,6 +22,7 @@ const learned = computed(() => learnedKeys(progress.value))
 const openUnit = computed(() => (current.value ? unitOf(current.value).id : units[0].id))
 const stars = (id: string) => progress.value.levels[id]?.stars ?? 0
 const pad = (n: number) => String(n).padStart(2, '0')
+const placement = computed(() => progress.value.levels[PLACEMENT_ID]?.best)
 
 function start() {
   if (current.value) router.push(`/teaching/${current.value.id}`)
@@ -49,7 +51,7 @@ useKeyHandler((e) => {
         <span class="chip">{{ passedCount }} / {{ lessons.length }} 课</span>
       </div>
       <section v-if="current" class="recommendation panel">
-        <span class="chip">{{ passedCount === 0 ? '从这里开始' : '下一课' }}</span>
+        <span class="chip">{{ passedCount === 0 ? '从这里开始' : placement ? '根据测验与进度推荐' : '下一课' }}</span>
         <h2>第 {{ lessonNumber(current) }} 课 · {{ current.title }}</h2>
         <p>{{ unitOf(current).name }} · 新键 {{ keysLabel(current) }}</p>
         <button class="button" type="button" @click="start">开始课程<kbd>空格</kbd></button>
@@ -108,6 +110,18 @@ useKeyHandler((e) => {
       </section>
     </div>
     <div class="training-sidebar">
+      <section id="placement-test" class="placement-panel panel">
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hint" /></svg>定级测验</h2>
+        <p>{{ placement ? '上次测验成绩。打得准的课已计为通过。' : '用 1 分钟测出各单元准确率，已经会的课直接计为通过。' }}</p>
+        <div v-if="placement" class="placement-score">
+          <div><strong>{{ placement.wpm ?? 0 }}</strong><span>WPM</span></div>
+          <div><strong>{{ Math.floor(placement.accuracy ?? 0) }}%</strong><span>准确率</span></div>
+        </div>
+        <div class="placement-actions">
+          <RouterLink class="button secondary" to="/teaching/placement">{{ placement ? '重新测验' : '开始测验' }}</RouterLink>
+          <a v-if="!placement" class="text-link" href="#course-list">跳过测验</a>
+        </div>
+      </section>
       <aside class="keyboard-map-panel panel">
         <h3>已学键盘图</h3>
         <p>已点亮 {{ learned.size }} 个键</p>
