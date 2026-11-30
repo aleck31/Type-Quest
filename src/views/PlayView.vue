@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play as sound } from '../audio/sfx'
 import { computed, nextTick, ref, shallowRef, watch, type Component } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import StarStrip from '../components/StarStrip.vue'
@@ -157,6 +158,7 @@ function finish(play: PlayResult) {
   const xpBefore = totalXp(progress.value)
   record(l.id, stars, play, l.mode)
   result.value = { stars, play, previous, xp: [xpBefore, totalXp(progress.value)] }
+  sound(stars > 0 || (practice.value && (play.completed ?? 0) >= 1 && (play.rank ?? 1) <= 3) ? 'win' : 'lose')
   stage.value = 'result'
 }
 

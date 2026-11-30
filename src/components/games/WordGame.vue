@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play } from '../../audio/sfx'
 import { computed, ref } from 'vue'
 import { wordsFor, type AdventureLevel } from '../../content/adventure'
 import { charFromEvent } from '../../game/keyboard'
@@ -40,7 +41,9 @@ function onKey(e: KeyboardEvent): boolean {
   const char = charFromEvent(e)
   if (char === null || props.paused) return false
   if (e.repeat) return true
-  session.press(char)
+  const before = session.index
+  const hit = session.press(char)
+  play(hit === 'wrong' ? 'miss' : session.index > before ? 'word' : 'key')
   version.value++
   if (session.finished) emit('finish', session.result())
   return true

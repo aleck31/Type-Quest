@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play } from '../../audio/sfx'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { wordPicker, type AdventureLevel } from '../../content/adventure'
 import { charFromEvent } from '../../game/keyboard'
@@ -14,8 +15,13 @@ const game = new DefenseGame(params, wordPicker(params.pools), props.clock)
 const frame = ref(0)
 
 let raf = 0
+let lastHitAt = game.hitAt
 function loop() {
   game.update()
+  if (game.hitAt !== lastHitAt) {
+    lastHitAt = game.hitAt
+    play('hurt')
+  }
   frame.value++
   if (game.finished) {
     emit('finish', game.result())
@@ -55,7 +61,9 @@ function onKey(e: KeyboardEvent): boolean {
   const char = charFromEvent(e)
   if (char === null) return false
   if (e.repeat) return true
-  game.press(char)
+  const shots = game.shots.length
+  const hit = game.press(char)
+  play(hit === 'wrong' ? 'miss' : game.shots.length > shots ? 'hit' : 'key')
   frame.value++
   return true
 }

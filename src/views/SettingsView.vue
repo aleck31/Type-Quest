@@ -1,13 +1,26 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useAccount } from '../account/auth'
+import { play } from '../audio/sfx'
 import { useProgress } from '../progress/useProgress'
 import { useScreen } from '../ui/screen'
 
 useScreen(() => ({ screen: 'extension-screen', main: 'lobby-shell settings-shell' }))
 
 const { account, signIn, signOut } = useAccount()
-const { progress, displayName, syncState, setNickname } = useProgress()
+const { progress, displayName, syncState, setNickname, updateSettings } = useProgress()
+
+const sound = computed({
+  get: () => progress.value.settings.sound,
+  set: (on: boolean) => {
+    updateSettings({ sound: on })
+    if (on) play('word')
+  },
+})
+const volume = computed({
+  get: () => progress.value.settings.volume ?? 70,
+  set: (v: number) => updateSettings({ volume: v }),
+})
 
 const MAX_LENGTH = 12
 const draft = ref('')
@@ -44,6 +57,24 @@ const SYNC_TEXT = { local: '进度存在本机', syncing: '正在同步…', syn
     </span>
   </div>
   <div class="settings-body panel">
+    <section id="settings-sound" class="settings-group">
+      <h2>声音</h2>
+      <label class="setting-row" for="setting-sfx">
+        <span><strong>音效</strong><small>按键、攻击与奖励反馈</small></span>
+        <span class="toggle-control">
+          <input id="setting-sfx" v-model="sound" type="checkbox" />
+          <span class="toggle-rail" />
+          <span class="toggle-state"><span class="toggle-on">已开启</span><span class="toggle-off">已关闭</span></span>
+        </span>
+      </label>
+      <label class="setting-row volume-row" for="setting-volume">
+        <span><strong>音效音量</strong><small>松开滑块试听</small></span>
+        <span class="volume-control">
+          <input id="setting-volume" v-model.number="volume" type="range" min="0" max="100" step="10" aria-label="音效音量" :disabled="!sound" @change="play('word')" />
+          <output for="setting-volume">{{ volume }}%</output>
+        </span>
+      </label>
+    </section>
     <section id="settings-account" class="settings-group">
       <h2>账号</h2>
       <template v-if="account">

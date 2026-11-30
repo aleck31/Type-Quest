@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play } from '../../audio/sfx'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import type { AdventureLevel } from '../../content/adventure'
 import { charFromEvent } from '../../game/keyboard'
@@ -63,7 +64,8 @@ function onKey(e: KeyboardEvent): boolean {
   const char = charFromEvent(e)
   if (char === null || props.paused) return false
   if (e.repeat) return true
-  race.press(char)
+  const hit = race.press(char)
+  if (hit) play(hit === 'wrong' ? 'miss' : 'key')
   frame.value++
   return true
 }

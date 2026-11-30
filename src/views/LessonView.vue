@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play as sound } from '../audio/sfx'
 import { computed, onUnmounted, ref, shallowRef, triggerRef, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import HandsGuide from '../components/HandsGuide.vue'
@@ -81,6 +82,7 @@ function finish(s: KeysSession) {
   const previousWpm = progress.value.levels[l.id]?.best.wpm
   const xpBefore = totalXp(progress.value)
   record(l.id, stars, play, 'keys')
+  sound('win')
   result.value = { stars, play, previousWpm, xp: [xpBefore, totalXp(progress.value)] }
 }
 
@@ -117,6 +119,7 @@ useKeyHandler((e) => {
   if (!s || char === null) return false
   if (e.repeat) return true
   feedback.value = s.press(char, (side) => shiftKeys.isHeld(side)) ?? null
+  if (feedback.value) sound(feedback.value.kind === 'correct' ? 'key' : 'miss')
   triggerRef(session)
   if (s.finished) finish(s)
   return true

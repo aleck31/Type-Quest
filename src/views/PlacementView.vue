@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play } from '../audio/sfx'
 import { computed, onUnmounted, ref, shallowRef } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import TypedText from '../components/games/TypedText.vue'
@@ -81,7 +82,8 @@ useKeyHandler((e) => {
   const char = charFromEvent(e)
   if (!s || char === null) return false
   if (e.repeat) return true
-  s.press(char)
+  const hit = s.press(char)
+  if (hit) play(hit === 'wrong' ? 'miss' : 'key')
   frame.value++
   return true
 })

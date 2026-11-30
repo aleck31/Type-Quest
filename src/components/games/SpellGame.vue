@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play } from '../../audio/sfx'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useAccount } from '../../account/auth'
 import type { AdventureLevel } from '../../content/adventure'
@@ -17,8 +18,13 @@ const frame = ref(0)
 const player = computed(() => account.value?.name ?? '你')
 
 let raf = 0
+let lastAttackAt = duel.lastAttackAt
 function loop() {
   duel.update()
+  if (duel.lastAttackAt !== lastAttackAt) {
+    lastAttackAt = duel.lastAttackAt
+    play('hurt')
+  }
   frame.value++
   if (duel.finished) {
     emit('finish', duel.result())
@@ -57,7 +63,9 @@ function onKey(e: KeyboardEvent): boolean {
   const char = charFromEvent(e)
   if (char === null || props.paused) return false
   if (e.repeat) return true
-  duel.press(char)
+  const cast = duel.lastCast
+  const hit = duel.press(char)
+  play(hit === 'wrong' ? 'miss' : duel.lastCast !== cast ? (duel.lastCast!.crit ? 'crit' : 'hit') : 'key')
   frame.value++
   return true
 }

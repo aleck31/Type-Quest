@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { play } from '../../audio/sfx'
 import { computed, ref } from 'vue'
 import type { AdventureLevel } from '../../content/adventure'
 import { keyZonePhases, keyZones } from '../../content/practice'
@@ -60,6 +61,7 @@ function onKey(e: KeyboardEvent): boolean {
   if (char === null || props.paused) return false
   if (e.repeat) return true
   feedback.value = session.press(char, (side) => shiftKeys.isHeld(side)) ?? null
+  if (feedback.value) play(feedback.value.kind === 'correct' ? 'key' : 'miss')
   version.value++
   if (session.finished) emit('finish', session.result())
   return true

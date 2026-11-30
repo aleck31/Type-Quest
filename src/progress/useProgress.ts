@@ -2,7 +2,7 @@ import { computed, ref, shallowRef } from 'vue'
 import { onAccountChange, type Account } from '../account/auth'
 import type { PlayResult } from '../game/stars'
 import { loadCloudProgress, saveCloudProgress, submitScore } from './cloud'
-import { emptyProgress, loadProgress, mergeProgress, recordResult, saveProgress, type Progress } from './progress'
+import { emptyProgress, loadProgress, mergeProgress, recordResult, saveProgress, type Progress, type Settings } from './progress'
 
 // One progress instance for the whole app: the guest slot until someone signs in, then that account's progress.
 const progress = shallowRef<Progress>(loadProgress(localStorage))
@@ -63,6 +63,12 @@ onAccountChange((account) => {
   }
 })
 
+function updateSettings(change: Partial<Settings>): void {
+  progress.value = { ...progress.value, settings: { ...progress.value.settings, ...change } }
+  saveProgress(localStorage, progress.value, current.value?.id)
+  void pushCloud()
+}
+
 /** The name shown on the leaderboard: the player's nickname, else their account name. */
 const displayName = computed(() => progress.value.settings.nickname || current.value?.name || '')
 
@@ -92,10 +98,7 @@ export function useProgress() {
       saveProgress(localStorage, progress.value, current.value?.id)
       void pushCloud()
     },
-    setNickname(nickname: string): void {
-      progress.value = { ...progress.value, settings: { ...progress.value.settings, nickname } }
-      saveProgress(localStorage, progress.value, current.value?.id)
-      void pushCloud()
-    },
+    setNickname: (nickname: string) => updateSettings({ nickname }),
+    updateSettings,
   }
 }

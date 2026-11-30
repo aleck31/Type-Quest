@@ -12,6 +12,8 @@ export interface LevelRecord {
 
 export interface Settings {
   sound: boolean
+  /** Sound effect volume, 0–100. */
+  volume?: number
   /** Name shown on the leaderboard; falls back to the account name. */
   nickname?: string
 }
