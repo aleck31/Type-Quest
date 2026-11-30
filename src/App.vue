@@ -32,6 +32,28 @@ const { account } = useAccount()
 #app > .screen > main {
   flex: 1;
 }
+/* Ready screens fill the whole content area like the world pages: the scene covers it and the panel sits centred. */
+#app > .screen.ready-screen > main {
+  display: flex;
+  flex-direction: column;
+}
+.ready-screen .ready-views {
+  flex: 1;
+  display: flex;
+}
+.ready-screen .ready-view.default-ready {
+  position: static;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ready-screen .ready-view > .scene-background {
+  z-index: 0;
+}
+.ready-screen .ready-shell {
+  width: 100%;
+}
 button.ready-prompt {
   width: 100%;
   font: inherit;

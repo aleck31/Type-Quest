@@ -45,6 +45,12 @@ interface Entry {
 }
 
 const practice = computed(() => route.name === 'practice-play')
+// The training ground is drawn at 1200×360, the world stages at 1200×640.
+const sceneBox = computed(() =>
+  entry.value?.stage === 'training-stage'
+    ? { desktop: '0 0 1200 360', mobile: '300 0 600 360', height: 360 }
+    : { desktop: '0 0 1200 640', mobile: '400 0 600 640', height: 640 },
+)
 const zone = ref<string>(keyZones[0].id)
 
 const entry = computed<Entry | undefined>(() => {
@@ -270,11 +276,11 @@ const bestText = computed(() => {
   <template v-if="entry">
     <div v-if="stage === 'ready'" class="ready-views">
       <div class="ready-view default-ready" :class="entry.world ? `${entry.world.id}-ready` : entry.mode === 'keys' ? 'teaching-ready' : `${entry.theme === 'racing' ? 'race' : entry.theme}-ready`">
-        <svg class="scene-background desktop-scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <use :href="`#${entry.stage}`" width="1200" height="640" />
+        <svg class="scene-background desktop-scene" :viewBox="sceneBox.desktop" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <use :href="`#${entry.stage}`" width="1200" :height="sceneBox.height" />
         </svg>
-        <svg class="scene-background mobile-scene" viewBox="400 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <use :href="`#${entry.stage}`" width="1200" height="640" />
+        <svg class="scene-background mobile-scene" :viewBox="sceneBox.mobile" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <use :href="`#${entry.stage}`" width="1200" :height="sceneBox.height" />
         </svg>
         <section class="ready-shell panel">
           <span class="chip">{{ entry.chip }}</span>

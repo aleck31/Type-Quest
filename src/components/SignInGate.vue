@@ -16,11 +16,11 @@ useKeyHandler((e) => {
 <template>
   <div class="ready-views">
     <div class="ready-view default-ready teaching-ready">
-      <svg class="scene-background desktop-scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <use href="#training-stage" width="1200" height="640" />
+      <svg class="scene-background desktop-scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <use href="#training-stage" width="1200" height="360" />
       </svg>
-      <svg class="scene-background mobile-scene" viewBox="400 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <use href="#training-stage" width="1200" height="640" />
+      <svg class="scene-background mobile-scene" viewBox="300 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <use href="#training-stage" width="1200" height="360" />
       </svg>
       <section class="ready-shell panel">
         <span class="chip">TypeQuest</span>
