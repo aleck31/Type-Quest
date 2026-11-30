@@ -34,11 +34,8 @@ function best(mode: Mode): string {
 </script>
 
 <template>
-  <div class="page-heading">
-    <div>
-      <h1>自由练习</h1>
-      <p>六种玩法，按 <kbd>1</kbd>–<kbd>6</kbd> 直接开始。</p>
-    </div>
+  <div class="page-heading practice-intro">
+    <p>六种玩法，按 <kbd>1</kbd>–<kbd>6</kbd> 直接开始。</p>
     <span class="chip">游客可玩</span>
   </div>
   <div class="practice-grid">
@@ -61,3 +58,12 @@ function best(mode: Mode): string {
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person" /></svg>游客成绩保存在本机，登录后并入账号。
   </p>
 </template>
+
+<style scoped>
+.practice-intro {
+  align-items: center;
+}
+.practice-intro p {
+  margin: 0;
+}
+</style>

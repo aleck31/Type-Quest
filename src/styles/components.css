@@ -2513,8 +2513,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 1.25rem;
   }
+  /* Two rows of cards fill the window height: the scene images take whatever height the cards' text leaves. */
   .practice-thumbnail {
-    height: 8rem;
+    height: clamp(8rem, 50vh - 18.5rem, 15rem);
   }
   .practice-thumbnail .mode-emblem {
     right: .8rem;
