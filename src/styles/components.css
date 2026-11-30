@@ -792,8 +792,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     bottom: 1.2rem;
     gap: 1rem;
   }
+  /* Grows with the card width so wide windows do not crop the scene into a thin strip. */
   .realm-thumb {
-    height: 3.1rem;
+    height: clamp(3.1rem, 4.2vw, 5rem);
   }
   .realm-name {
     font-size: 1rem;
@@ -1216,6 +1217,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     gap: 2rem;
     display: grid;
     grid-template-columns: minmax(0,1fr) 22rem;
+  }
+}
+
+/* The adventure stage grows a little on wide windows so the world switcher clears the current-level panel. */
+@media (min-width: 1280px) {
+  .world-grid {
+    height: calc(42rem + (100vw - 1280px) * 0.08);
   }
 }
 
@@ -1826,6 +1834,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   border-radius: var(--radius-sm);
   box-shadow: 0 8px 0 #b8883e,inset 0 3px #ffe99f;
 }
+.target-key.is-word {
+  font-size: 2.25rem;
+  white-space: nowrap;
+}
 .target-information {
   min-width: 0;
 }
@@ -1958,6 +1970,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     width: 9rem;
     height: 9.5rem;
     font-size: 5.5rem;
+  }
+  .target-key.is-word {
+    font-size: 2.75rem;
   }
   .target-information h2 {
     font-size: 1.25rem;

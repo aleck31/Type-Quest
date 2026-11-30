@@ -117,7 +117,7 @@ defineExpose({ onKey })
       </ol>
     </aside>
     <div class="target-summary">
-      <div class="target-key">{{ view.target ? label(view.target) : '' }}</div>
+      <div class="target-key" :class="{ 'is-word': !!view.target && label(view.target).length > 1 }">{{ view.target ? label(view.target) : '' }}</div>
       <div class="target-information">
         <h2>{{ view.finger }}</h2>
         <p>接下来</p>

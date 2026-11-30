@@ -235,7 +235,7 @@ const isRecord = computed(() => {
           </ol>
         </aside>
         <div class="target-summary">
-          <div class="target-key">{{ target ? label(target) : '' }}</div>
+          <div class="target-key" :class="{ 'is-word': !!target && label(target).length > 1 }">{{ target ? label(target) : '' }}</div>
           <div class="target-information">
             <h2>{{ finger }}</h2>
             <p>接下来</p>
