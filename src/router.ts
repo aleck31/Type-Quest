@@ -10,5 +10,6 @@ export const router = createRouter({
     { path: '/adventure/:worldId', name: 'world', component: () => import('./views/WorldView.vue') },
     { path: '/adventure/:worldId/:levelId', name: 'play', component: () => import('./views/PlayView.vue') },
     { path: '/practice', name: 'practice', component: () => import('./views/PracticeView.vue') },
+    { path: '/practice/:mode', name: 'practice-play', component: () => import('./views/PlayView.vue') },
   ],
 })

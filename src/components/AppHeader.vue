@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { useAccount } from '../account/auth'
 import { useProgress } from '../progress/useProgress'
 
 const { totalStars, syncState } = useProgress()
+const route = useRoute()
+// Routes are flat, so a section stays highlighted on its sub-pages by path prefix.
+const inSection = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 const { account, signIn, signOut } = useAccount()
 
 const status = computed(() => {
@@ -26,7 +29,7 @@ const sections = [
       <span>TypeQuest</span>
     </RouterLink>
     <nav class="primary-nav" aria-label="板块导航">
-      <RouterLink v-for="s in sections" :key="s.to" :to="s.to" active-class="active">{{ s.label }}</RouterLink>
+      <RouterLink v-for="s in sections" :key="s.to" :to="s.to" :class="{ active: inSection(s.to) }" :aria-current="inSection(s.to) ? 'page' : undefined">{{ s.label }}</RouterLink>
     </nav>
     <div class="player-hud">
       <div class="player-badge">

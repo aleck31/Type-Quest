@@ -3,11 +3,13 @@ import { computed, nextTick, ref, shallowRef, watch, type Component } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import StarStrip from '../components/StarStrip.vue'
 import DefenseGame from '../components/games/DefenseGame.vue'
+import KeysGame from '../components/games/KeysGame.vue'
 import PassageGame from '../components/games/PassageGame.vue'
 import RaceGame from '../components/games/RaceGame.vue'
 import SpellGame from '../components/games/SpellGame.vue'
 import WordGame from '../components/games/WordGame.vue'
-import { levelNumber, MODE_NAMES, starTexts, worldById, worlds, worldStatus, type AdventureLevel } from '../content/adventure'
+import { levelNumber, MODE_NAMES, starTexts, worldById, worlds, worldStatus, type AdventureLevel, type AdventureWorld } from '../content/adventure'
+import { keyZones, practiceLevel, practiceModes } from '../content/practice'
 import type { Mode } from '../content/types'
 import { useKeyHandler } from '../game/input'
 import { starsFor, type PlayResult, type StarRules } from '../game/stars'
@@ -18,21 +20,67 @@ export interface GameHandle {
   onKey(e: KeyboardEvent): boolean
 }
 
-const GAMES: Partial<Record<Mode, Component>> = { words: WordGame, defense: DefenseGame, spell: SpellGame, race: RaceGame, passage: PassageGame }
+const GAMES: Record<Mode, Component> = { keys: KeysGame, words: WordGame, defense: DefenseGame, spell: SpellGame, race: RaceGame, passage: PassageGame }
 const SHELLS: Record<Mode, string> = { keys: '', words: 'word-shell', defense: 'defense-shell', spell: 'spell-shell', passage: 'passage-shell', race: 'race-shell' }
 
 const route = useRoute()
 const router = useRouter()
 const { progress, record } = useProgress()
 
-const world = computed(() => worldById(String(route.params.worldId)))
-const level = computed(() => world.value?.levels.find((l) => l.id === route.params.levelId))
-const game = computed(() => (level.value ? GAMES[level.value.mode] : undefined))
+/** What this screen plays: an adventure level, or a free practice mode whose level is rebuilt for every run. */
+interface Entry {
+  mode: Mode
+  theme: string
+  stage: string
+  chip: string
+  title: string
+  goal: string
+  readyGoal: string
+  back: { to: string; label: string }
+  world?: AdventureWorld
+  level?: AdventureLevel
+}
+
+const practice = computed(() => route.name === 'practice-play')
+const zone = ref<string>(keyZones[0].id)
+
+const entry = computed<Entry | undefined>(() => {
+  if (practice.value) {
+    const m = practiceModes.find((p) => p.mode === route.params.mode)
+    if (!m) return undefined
+    return {
+      mode: m.mode,
+      theme: m.theme,
+      stage: m.stage,
+      chip: `自由练习 · ${m.section}`,
+      title: m.name,
+      goal: m.description,
+      readyGoal: m.goal,
+      back: { to: '/practice', label: '自由练习' },
+    }
+  }
+  const world = worldById(String(route.params.worldId))
+  const level = world?.levels.find((l) => l.id === route.params.levelId)
+  if (!world || !level) return undefined
+  return {
+    mode: level.mode,
+    theme: world.theme,
+    stage: `${world.id}-stage`,
+    chip: `${world.name} · 第 ${levelNumber(world, level)} 关`,
+    title: level.title,
+    goal: level.goal,
+    readyGoal: starTexts(level)[0],
+    back: { to: `/adventure/${world.id}`, label: world.name },
+    world,
+    level,
+  }
+})
 
 type Stage = 'ready' | 'playing' | 'result'
 const stage = ref<Stage>('ready')
 const paused = ref(false)
 const runId = ref(0)
+const playing = shallowRef<AdventureLevel | null>(null)
 const gameRef = shallowRef<GameHandle | null>(null)
 const pauseDialog = ref<HTMLDialogElement | null>(null)
 const result = ref<{ stars: number; play: PlayResult; previous?: PlayResult } | null>(null)
@@ -43,19 +91,25 @@ let pausedAt: number | null = null
 const clock = () => performance.now() - pausedTotal - (pausedAt === null ? 0 : performance.now() - pausedAt)
 
 useScreen(() => {
-  const theme = world.value?.theme ?? ''
-  if (stage.value === 'playing') return { screen: `${theme} extension-screen`, main: `game-shell ${level.value ? SHELLS[level.value.mode] : ''}${level.value?.params.boss ? ' boss-shell' : ''}` }
+  const e = entry.value
+  const theme = e?.theme ?? ''
+  if (stage.value === 'playing') {
+    if (!e || e.mode === 'keys') return {}
+    return { screen: `${theme} extension-screen`, main: `game-shell ${SHELLS[e.mode]}${e.level?.params.boss ? ' boss-shell' : ''}` }
+  }
   return { screen: `${theme} ${stage.value === 'ready' ? 'ready-screen' : 'result-screen'}` }
 })
 
 watch(
-  () => route.params.levelId,
+  () => route.fullPath,
   () => {
-    const w = world.value
-    const l = level.value
-    const states = w ? worldStatus(w, progress.value).states : []
-    if (!w || !l || states[w.levels.indexOf(l)] === 'locked') {
-      router.replace(w ? `/adventure/${w.id}` : '/adventure')
+    const e = entry.value
+    if (!e) {
+      router.replace(practice.value ? '/practice' : '/adventure')
+      return
+    }
+    if (e.world && e.level && worldStatus(e.world, progress.value).states[e.world.levels.indexOf(e.level)] === 'locked') {
+      router.replace(`/adventure/${e.world.id}`)
       return
     }
     stage.value = 'ready'
@@ -65,7 +119,9 @@ watch(
 )
 
 function start() {
-  if (!game.value) return
+  const e = entry.value
+  if (!e) return
+  playing.value = e.level ?? practiceLevel(e.mode, progress.value, zone.value)
   pausedTotal = 0
   pausedAt = null
   paused.value = false
@@ -93,8 +149,8 @@ function restart() {
 }
 
 function finish(play: PlayResult) {
-  const l = level.value!
-  const stars = starsFor(play, l.stars as StarRules)
+  const l = playing.value!
+  const stars = practice.value ? 0 : starsFor(play, l.stars as StarRules)
   const previous = progress.value.levels[l.id]?.best
   record(l.id, stars, play, l.mode)
   result.value = { stars, play, previous }
@@ -103,8 +159,8 @@ function finish(play: PlayResult) {
 
 // The level the result screen's "下一关" opens: the next one in this world, then the first of the next world.
 const next = computed(() => {
-  const w = world.value
-  const l = level.value
+  const w = entry.value?.world
+  const l = entry.value?.level
   if (!w || !l || (progress.value.levels[l.id]?.stars ?? 0) < 1) return undefined
   const i = w.levels.indexOf(l)
   if (i + 1 < w.levels.length) return { world: w, level: w.levels[i + 1] }
@@ -114,10 +170,15 @@ const next = computed(() => {
 
 function goNext() {
   if (next.value) router.push(`/adventure/${next.value.world.id}/${next.value.level.id}`)
+  else if (practice.value) start()
 }
 
 useKeyHandler((e) => {
   if (stage.value === 'ready') {
+    if (entry.value?.mode === 'keys' && /^[1-5]$/.test(e.key)) {
+      zone.value = keyZones[Number(e.key) - 1].id
+      return true
+    }
     if (e.key !== ' ' && e.key !== 'Enter') return false
     start()
     return true
@@ -146,14 +207,8 @@ watch(stage, async (s) => {
   }
 })
 
-const readyGoal = computed(() => {
-  const l = level.value
-  if (!l) return ''
-  return starTexts(l)[0]
-})
-
 const conditions = computed(() => {
-  const l = level.value
+  const l = entry.value?.level
   const r = result.value
   if (!l || !r) return []
   return starTexts(l).map((text, i) => ({ text, stars: i + 1, met: r.stars > i }))
@@ -161,13 +216,13 @@ const conditions = computed(() => {
 
 const metrics = computed(() => {
   const r = result.value
-  const l = level.value
-  if (!r || !l) return []
+  const mode = entry.value?.mode
+  if (!r || !mode) return []
   const p = r.play
   const out: { label: string; value: string; unit: string; note?: string }[] = []
-  if (l.mode === 'race') out.push({ label: '名次', value: `${p.rank ?? '-'}`, unit: '名' })
-  if (l.mode === 'defense') out.push({ label: '植物血量', value: `${p.hpPercent ?? 0}`, unit: '%' })
-  if (l.mode === 'spell') out.push({ label: '剩余血量', value: `${p.hpPercent ?? 0}`, unit: '%' })
+  if (mode === 'race') out.push({ label: '名次', value: `${p.rank ?? '-'}`, unit: '名' })
+  if (mode === 'defense') out.push({ label: '植物血量', value: `${p.hpPercent ?? 0}`, unit: '%' })
+  if (mode === 'spell') out.push({ label: '剩余血量', value: `${p.hpPercent ?? 0}`, unit: '%' })
   out.push({ label: '准确率', value: `${Math.floor(p.accuracy ?? 0)}`, unit: '%', note: `按错 ${p.mistakes ?? 0} 次` })
   out.push({ label: '速度', value: `${p.wpm ?? 0}`, unit: 'WPM' })
   return out
@@ -180,57 +235,78 @@ const isRecord = computed(() => {
 
 const headline = computed(() => {
   const r = result.value
-  const l = level.value
-  if (!r || !l) return ''
-  if (r.stars > 0) return l.mode === 'spell' ? '对决胜利' : l.mode === 'defense' ? '守住了花园' : '关卡完成'
-  if (l.mode === 'race') return '这次没有进入前三'
-  if (l.mode === 'passage') return '时间到了'
-  return l.mode === 'spell' ? '对决失败' : l.mode === 'defense' ? '花园失守' : '没有完成'
+  const mode = entry.value?.mode
+  if (!r || !mode) return ''
+  const done = (r.play.completed ?? 0) >= 1 && (mode !== 'race' || (r.play.rank ?? 4) <= 3)
+  if (practice.value && done) return mode === 'race' ? `第 ${r.play.rank} 名` : '练习完成'
+  if (done && r.stars > 0) return mode === 'spell' ? '对决胜利' : mode === 'defense' ? '守住了花园' : '关卡完成'
+  if (mode === 'race') return practice.value ? `第 ${r.play.rank} 名` : '这次没有进入前三'
+  if (mode === 'passage') return '时间到了'
+  return mode === 'spell' ? '对决失败' : mode === 'defense' ? '花园失守' : '没有完成'
 })
 
 const nextStarHint = computed(() => {
   const r = result.value
-  const l = level.value
+  const l = entry.value?.level
   if (!r || !l || r.stars >= 3) return ''
   return `${starTexts(l)[r.stars]}可得 ${r.stars + 1} 星。`
 })
 
-const kicker = (l: AdventureLevel) => `${world.value?.name} · 第 ${levelNumber(world.value!, l)} 关`
+const bestText = computed(() => {
+  const b = playing.value ? progress.value.levels[playing.value.id]?.best : undefined
+  if (!b) return ''
+  return [b.rank !== undefined && `最好第 ${b.rank} 名`, b.wpm !== undefined && `${b.wpm} WPM`, b.accuracy !== undefined && `${Math.floor(b.accuracy)}%`]
+    .filter(Boolean)
+    .join(' · ')
+})
 </script>
 
 <template>
-  <template v-if="world && level">
+  <template v-if="entry">
     <div v-if="stage === 'ready'" class="ready-views">
-      <div class="ready-view default-ready" :class="`${world.id}-ready`">
+      <div class="ready-view default-ready" :class="entry.world ? `${entry.world.id}-ready` : entry.mode === 'keys' ? 'teaching-ready' : `${entry.theme === 'racing' ? 'race' : entry.theme}-ready`">
         <svg class="scene-background desktop-scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <use :href="`#${world.id}-stage`" width="1200" height="640" />
+          <use :href="`#${entry.stage}`" width="1200" height="640" />
         </svg>
         <svg class="scene-background mobile-scene" viewBox="400 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <use :href="`#${world.id}-stage`" width="1200" height="640" />
+          <use :href="`#${entry.stage}`" width="1200" height="640" />
         </svg>
         <section class="ready-shell panel">
-          <span class="chip">{{ kicker(level) }}</span>
-          <h1>{{ level.title }}</h1>
-          <p>{{ level.goal }}</p>
+          <span class="chip">{{ entry.chip }}</span>
+          <h1>{{ entry.title }}</h1>
+          <p>{{ entry.goal }}</p>
+          <div v-if="entry.mode === 'keys'" class="zone-picker" role="radiogroup" aria-label="键区">
+            <button
+              v-for="(z, i) in keyZones"
+              :key="z.id"
+              type="button"
+              role="radio"
+              :aria-checked="zone === z.id"
+              class="zone-option"
+              :class="{ active: zone === z.id }"
+              @click="zone = z.id"
+            >
+              <kbd>{{ i + 1 }}</kbd>{{ z.name }}
+            </button>
+          </div>
           <div class="ready-summary">
-            <div>目标<strong>{{ readyGoal }}</strong></div>
-            <div>玩法<strong>{{ MODE_NAMES[level.mode] }}</strong></div>
+            <div>目标<strong>{{ entry.readyGoal }}</strong></div>
+            <div>玩法<strong>{{ MODE_NAMES[entry.mode] }}</strong></div>
             <div>暂停<strong>Esc</strong></div>
           </div>
-          <button v-if="game" class="ready-prompt" type="button" @click="start">按 <kbd>空格</kbd> 开始 <span class="muted">或 Enter</span></button>
-          <p v-else class="ready-prompt">{{ MODE_NAMES[level.mode] }}即将开放</p>
-          <RouterLink class="text-link" :to="`/adventure/${world.id}`">返回世界挑关</RouterLink>
+          <button class="ready-prompt" type="button" @click="start">按 <kbd>空格</kbd> 开始 <span class="muted">或 Enter</span></button>
+          <RouterLink class="text-link" :to="entry.back.to">{{ entry.world ? '返回世界挑关' : '返回自由练习' }}</RouterLink>
         </section>
       </div>
     </div>
 
     <component
-      :is="game"
-      v-else-if="stage === 'playing' && game"
+      :is="GAMES[playing.mode]"
+      v-else-if="stage === 'playing' && playing"
       :key="runId"
       ref="gameRef"
-      :level="level"
-      :kicker="kicker(level)"
+      :level="playing"
+      :kicker="entry.chip"
       :clock="clock"
       :paused="paused"
       @finish="finish"
@@ -238,15 +314,15 @@ const kicker = (l: AdventureLevel) => `${world.value?.name} · 第 ${levelNumber
     />
 
     <template v-else-if="stage === 'result' && result">
-      <RouterLink class="back-link" :to="`/adventure/${world.id}`">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回{{ world.name }}
+      <RouterLink class="back-link" :to="entry.back.to">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回{{ entry.back.label }}
       </RouterLink>
       <div class="result-layout">
         <section class="result-summary panel">
-          <span class="chip">{{ kicker(level) }} · {{ MODE_NAMES[level.mode] }}</span>
+          <span class="chip">{{ entry.chip }} · {{ MODE_NAMES[entry.mode] }}</span>
           <h1>{{ headline }}</h1>
-          <StarStrip :stars="result.stars" large />
-          <p>{{ level.title }}</p>
+          <StarStrip v-if="!practice" :stars="result.stars" large />
+          <p>{{ playing?.title }}</p>
           <div class="result-metrics">
             <div v-for="m in metrics" :key="m.label" class="result-metric">
               <p>{{ m.label }}</p>
@@ -264,27 +340,33 @@ const kicker = (l: AdventureLevel) => `${world.value?.name} · 第 ${levelNumber
           <p v-if="nextStarHint" class="next-star-hint">{{ nextStarHint }}</p>
         </section>
         <section class="result-detail panel">
-          <h2>星级条件</h2>
-          <ul class="result-condition-list">
-            <li v-for="c in conditions" :key="c.stars" :class="{ missed: !c.met }">
-              <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true"><use :href="c.met ? '#i-check' : '#i-circle'" /></svg>
-              <div><strong>{{ c.text }}</strong></div>
-              <StarStrip :stars="c.met ? c.stars : 0" :total="c.stars" />
-            </li>
-          </ul>
-          <div v-if="next" class="unlock-notice">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-unlock" /></svg>
-            <div>
-              <strong>{{ next.world === world ? '下一关已开放' : `${next.world.name}已开放` }}</strong>
-              <span>第 {{ levelNumber(next.world, next.level) }} 关 · {{ next.level.title }}</span>
+          <template v-if="!practice">
+            <h2>星级条件</h2>
+            <ul class="result-condition-list">
+              <li v-for="c in conditions" :key="c.stars" :class="{ missed: !c.met }">
+                <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true"><use :href="c.met ? '#i-check' : '#i-circle'" /></svg>
+                <div><strong>{{ c.text }}</strong></div>
+                <StarStrip :stars="c.met ? c.stars : 0" :total="c.stars" />
+              </li>
+            </ul>
+            <div v-if="next" class="unlock-notice">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-unlock" /></svg>
+              <div>
+                <strong>{{ next.world === entry.world ? '下一关已开放' : `${next.world.name}已开放` }}</strong>
+                <span>第 {{ levelNumber(next.world, next.level) }} 关 · {{ next.level.title }}</span>
+              </div>
             </div>
-          </div>
+          </template>
+          <template v-else>
+            <h2>本机最好</h2>
+            <p class="practice-best-line">{{ bestText }}</p>
+          </template>
           <div class="result-actions">
             <button v-if="next" class="button" type="button" @click="goNext">下一关<kbd>Enter</kbd></button>
-            <button class="button secondary" type="button" @click="start">再玩一次<kbd>R</kbd></button>
+            <button class="button" :class="{ secondary: next }" type="button" @click="start">再玩一次<kbd>{{ practice ? 'Enter' : 'R' }}</kbd></button>
           </div>
           <div class="result-return">
-            <RouterLink class="text-link" :to="`/adventure/${world.id}`">返回世界</RouterLink>
+            <RouterLink class="text-link" :to="entry.back.to">返回{{ entry.back.label }}</RouterLink>
           </div>
         </section>
       </div>
@@ -295,15 +377,46 @@ const kicker = (l: AdventureLevel) => `${world.value?.name} · 第 ${levelNumber
         <div class="pause-medallion">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause" /></svg>
         </div>
-        <span class="match-kicker">{{ level.title }} · 第 {{ levelNumber(world, level) }} 关</span>
+        <span class="match-kicker">{{ entry.chip }} · {{ entry.title }}</span>
         <h1>已暂停</h1>
         <p>计时已停止</p>
         <div class="pause-actions">
           <button class="button" type="button" @click="setPaused(false)">继续 <kbd>Esc</kbd></button>
           <button class="button secondary" type="button" @click="restart">重新开始 <kbd>R</kbd></button>
-          <RouterLink class="text-link" :to="`/adventure/${world.id}`">返回世界</RouterLink>
+          <RouterLink class="text-link" :to="entry.back.to">返回{{ entry.back.label }}</RouterLink>
         </div>
       </section>
     </dialog>
   </template>
 </template>
+
+<style scoped>
+.zone-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.zone-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid #a9ad9b;
+  border-radius: 0.6rem;
+  background: #fffdf5;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.zone-option.active {
+  border-color: var(--blue);
+  background: #dce9f4;
+  font-weight: 600;
+}
+.practice-best-line {
+  margin: 0.75rem 0 1.25rem;
+  color: var(--muted);
+}
+</style>
