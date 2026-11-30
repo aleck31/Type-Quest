@@ -734,29 +734,15 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   background: #53677e;
   border-bottom: 1px solid #496479;
 }
-/* From tablet width the selector cards lay out side by side: a framed scene on the left, name and progress on the right. */
+/* The adventure stage fills the window height; the selector thumbnails take the extra height so the scenes show their
+   subject instead of a thin strip, while staying clear of the current-level panel above them. */
 @media (min-width: 768px) {
-  .realm-switcher label {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    grid-template-rows: 1fr 1fr;
-    column-gap: 0.6rem;
-    text-align: left;
+  .adventure-screen .world-grid {
+    height: max(42rem, 100vh - 8.5rem);
   }
-  .realm-thumb {
-    grid-row: 1 / 3;
+  .adventure-screen .realm-thumb {
     aspect-ratio: auto;
-    height: 4.7rem;
-    border-bottom: 0;
-    border-right: 1px solid #496479;
-  }
-  .realm-switcher .realm-name {
-    align-self: end;
-    padding: 0 0.4rem 0.1rem 0;
-  }
-  .realm-switcher .realm-progress {
-    align-self: start;
-    padding: 0.1rem 0.4rem 0 0;
+    height: clamp(4.5rem, max(42rem, 100vh - 8.5rem) - 38rem, 9rem);
   }
 }
 .realm-thumb > svg:first-child {
@@ -928,7 +914,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 @media (min-width: 1280px) {
   .adventure-overview {
     position: absolute;
-    top: 21.5rem;
+    top: 19rem;
     left: 4.5rem;
     right: 4.5rem;
     z-index: 3;

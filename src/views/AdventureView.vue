@@ -25,8 +25,8 @@ const bestWpm = computed(() =>
 const CARD = { plant: 'plant-card', magic: 'magic-card', race: 'race-card' } as Record<string, string>
 const EMBLEM = { plant: 'mode-defense', magic: 'mode-spell', race: 'mode-race' } as Record<string, string>
 const STAGE = { plant: 'plant-stage', magic: 'magic-stage', race: 'race-stage' } as Record<string, string>
-// Each thumbnail frames its scene's subject (greenhouse, castle, the curve with the car) at the thumbnail's 8:5 shape.
-const THUMB_VIEW = { plant: '500 70 560 350', magic: '450 10 600 375', race: '400 30 750 470' } as Record<string, string>
+// Thumbnails are wide bands across each scene, placed on its subject: the greenhouse, the castle, the curve with the car.
+const THUMB_VIEW = { plant: '0 60 1200 400', magic: '0 0 1200 400', race: '0 20 1200 400' } as Record<string, string>
 
 function chip(i: number): string {
   const s = statuses.value[i]
@@ -80,9 +80,6 @@ useKeyHandler((e) => {
     </aside>
   </div>
 
-  <div class="section-heading">
-    <h2>冒险世界</h2>
-  </div>
   <div class="world-grid">
     <input v-for="w in worlds" :id="`realm-${w.id}`" :key="w.id" v-model="picked" class="realm-picker" type="radio" name="realm" :value="w.id" />
     <article v-for="(w, i) in worlds" :key="w.id" class="world-card" :class="CARD[w.id]">
