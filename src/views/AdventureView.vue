@@ -27,6 +27,8 @@ const EMBLEM = { plant: 'mode-defense', magic: 'mode-spell', race: 'mode-race' }
 const STAGE = { plant: 'plant-stage', magic: 'magic-stage', race: 'race-stage' } as Record<string, string>
 // Thumbnails are wide bands across each scene, placed on its subject: the greenhouse, the castle, the curve with the car.
 const THUMB_VIEW = { plant: '0 60 1200 400', magic: '0 0 1200 400', race: '0 20 1200 400' } as Record<string, string>
+// Narrow screens show near-square thumbnails, so they crop around the subject instead of the scene's middle.
+const THUMB_VIEW_NARROW = { plant: '520 70 500 450', magic: '470 10 500 450', race: '420 30 560 450' } as Record<string, string>
 
 function chip(i: number): string {
   const s = statuses.value[i]
@@ -111,7 +113,8 @@ useKeyHandler((e) => {
     <div class="realm-switcher" role="group" aria-label="切换冒险世界">
       <label v-for="(w, i) in worlds" :key="w.id" :for="`realm-${w.id}`">
         <div class="realm-thumb">
-          <svg :viewBox="THUMB_VIEW[w.id]" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use :href="`#${STAGE[w.id]}`" width="1200" height="640" /></svg>
+          <svg class="desktop-scene" :viewBox="THUMB_VIEW[w.id]" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use :href="`#${STAGE[w.id]}`" width="1200" height="640" /></svg>
+          <svg class="mobile-scene" :viewBox="THUMB_VIEW_NARROW[w.id]" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use :href="`#${STAGE[w.id]}`" width="1200" height="640" /></svg>
           <svg class="realm-emblem" viewBox="0 0 96 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use :href="`#${EMBLEM[w.id]}`" /></svg>
         </div>
         <span class="realm-name">{{ w.name }}</span>

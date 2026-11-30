@@ -730,7 +730,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 .realm-thumb {
   position: relative;
-  aspect-ratio: 8 / 5;
+  aspect-ratio: 1 / 1;
   background: #53677e;
   border-bottom: 1px solid #496479;
 }
@@ -745,7 +745,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     height: clamp(4.5rem, max(42rem, 100vh - 8.5rem) - 38rem, 9rem);
   }
 }
-.realm-thumb > svg:first-child {
+.realm-thumb > svg:not(.realm-emblem) {
   width: 100%;
   height: 100%;
 }
