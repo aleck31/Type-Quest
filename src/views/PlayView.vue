@@ -3,6 +3,7 @@ import { computed, nextTick, ref, shallowRef, watch, type Component } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import StarStrip from '../components/StarStrip.vue'
 import DefenseGame from '../components/games/DefenseGame.vue'
+import SpellGame from '../components/games/SpellGame.vue'
 import WordGame from '../components/games/WordGame.vue'
 import { levelNumber, MODE_NAMES, starTexts, worldById, worlds, worldStatus, type AdventureLevel } from '../content/adventure'
 import type { Mode } from '../content/types'
@@ -15,7 +16,7 @@ export interface GameHandle {
   onKey(e: KeyboardEvent): boolean
 }
 
-const GAMES: Partial<Record<Mode, Component>> = { words: WordGame, defense: DefenseGame }
+const GAMES: Partial<Record<Mode, Component>> = { words: WordGame, defense: DefenseGame, spell: SpellGame }
 const SHELLS: Record<Mode, string> = { keys: '', words: 'word-shell', defense: 'defense-shell', spell: 'spell-shell', passage: 'passage-shell', race: 'race-shell' }
 
 const route = useRoute()
@@ -165,7 +166,7 @@ const metrics = computed(() => {
   if (l.mode === 'race') out.push({ label: '名次', value: `${p.rank ?? '-'}`, unit: '名' })
   if (l.mode === 'defense') out.push({ label: '植物血量', value: `${p.hpPercent ?? 0}`, unit: '%' })
   if (l.mode === 'spell') out.push({ label: '剩余血量', value: `${p.hpPercent ?? 0}`, unit: '%' })
-  out.push({ label: '准确率', value: `${Math.round(p.accuracy ?? 0)}`, unit: '%', note: `按错 ${p.mistakes ?? 0} 次` })
+  out.push({ label: '准确率', value: `${Math.floor(p.accuracy ?? 0)}`, unit: '%', note: `按错 ${p.mistakes ?? 0} 次` })
   out.push({ label: '速度', value: `${p.wpm ?? 0}`, unit: 'WPM' })
   return out
 })
