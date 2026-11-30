@@ -2,7 +2,7 @@
 // finishing is the first star and reaching the target speed the second.
 
 import type { PlayResult } from '../stars'
-import { TextTrack, TypingStats, type Clock, type Hit } from '../typing'
+import { TextTrack, TypingStats, type Clock, type ErrorMode, type Hit } from '../typing'
 
 const LIMIT_SHARE_OF_TARGET = 0.6
 
@@ -19,8 +19,8 @@ export class PassageSession {
   private readonly now: Clock
   private startedAt: number | undefined
 
-  constructor(text: string, targetWpm: number, now: Clock) {
-    this.track = new TextTrack(text)
+  constructor(text: string, targetWpm: number, now: Clock, mode: ErrorMode = 'strict') {
+    this.track = new TextTrack(text, mode)
     this.stats = new TypingStats(now)
     this.limitMs = passageLimitMs(text, targetWpm)
     this.now = now

@@ -1,7 +1,7 @@
 // Word levels: type a list of words one after another; each finished word advances automatically.
 
 import type { PlayResult } from '../stars'
-import { TextTrack, TypingStats, type Clock, type Hit } from '../typing'
+import { TextTrack, TypingStats, type Clock, type ErrorMode, type Hit } from '../typing'
 
 export interface WordEntry {
   w: string
@@ -17,10 +17,13 @@ export class WordsSession {
   combo = 0
   bestCombo = 0
 
-  constructor(words: readonly WordEntry[], now: Clock) {
+  readonly mode: ErrorMode
+
+  constructor(words: readonly WordEntry[], now: Clock, mode: ErrorMode = 'strict') {
     this.words = words
+    this.mode = mode
     this.stats = new TypingStats(now)
-    this.track = new TextTrack(words[0]?.w ?? '')
+    this.track = new TextTrack(words[0]?.w ?? '', mode)
   }
 
   get finished(): boolean {
@@ -45,7 +48,7 @@ export class WordsSession {
       if (this.track.mistakes === 0) this.bestCombo = Math.max(this.bestCombo, ++this.combo)
       this.index++
       if (this.finished) this.stats.finish()
-      else this.track = new TextTrack(this.words[this.index].w)
+      else this.track = new TextTrack(this.words[this.index].w, this.mode)
     }
     return hit
   }

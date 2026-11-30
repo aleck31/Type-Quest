@@ -7,13 +7,14 @@ import { charFromEvent } from '../../game/keyboard'
 import { SpellDuel, type SpellParams } from '../../game/modes/spell'
 import type { PlayResult } from '../../game/stars'
 import TypedText from './TypedText.vue'
+import { errorMode } from './errorMode'
 
 const props = defineProps<{ level: AdventureLevel; kicker: string; clock: () => number; paused: boolean }>()
 const emit = defineEmits<{ finish: [result: PlayResult]; pause: [] }>()
 
 const { account } = useAccount()
 const params = props.level.params as unknown as SpellParams
-const duel = new SpellDuel(params, props.clock)
+const duel = new SpellDuel(params, props.clock, errorMode())
 const frame = ref(0)
 const player = computed(() => account.value?.name ?? '你')
 
@@ -60,6 +61,10 @@ const view = computed(() => {
 const PHASE_TEXT = ['', '击破护盾', '护盾已破 · 继续施法', '最后一击']
 
 function onKey(e: KeyboardEvent): boolean {
+  if (e.key === 'Backspace' && !props.paused) {
+    if (duel.track.backspace()) frame.value++
+    return true
+  }
   const char = charFromEvent(e)
   if (char === null || props.paused) return false
   if (e.repeat) return true
@@ -144,7 +149,7 @@ defineExpose({ onKey })
     </div>
     <div class="round-time-track"><span :style="{ width: `${view.leftShare}%` }" /></div>
   </section>
-  <div class="game-foot"><span>大写、空格与标点都计入准确率</span><span><kbd>Esc</kbd> 暂停</span></div>
+  <div class="game-foot"><span>大写、空格与标点都计入准确率{{ duel.track.mode === 'free' ? ' · 打错可继续，按退格修正' : '' }}</span><span><kbd>Esc</kbd> 暂停</span></div>
 </template>
 
 <style scoped>

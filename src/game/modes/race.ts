@@ -2,7 +2,7 @@
 // The race starts after a countdown and ends when the player crosses the line.
 
 import type { PlayResult } from '../stars'
-import { TextTrack, TypingStats, type Clock, type Hit } from '../typing'
+import { TextTrack, TypingStats, type Clock, type ErrorMode, type Hit } from '../typing'
 
 export const COUNTDOWN_MS = 3000
 const AI_NAMES = ['追风', '闪电', '飞轮']
@@ -23,8 +23,8 @@ export class RaceSession {
   private playerFinishedAt: number | undefined
   finished = false
 
-  constructor(text: string, aiWpm: number[], now: Clock) {
-    this.track = new TextTrack(text)
+  constructor(text: string, aiWpm: number[], now: Clock, mode: ErrorMode = 'strict') {
+    this.track = new TextTrack(text, mode)
     this.stats = new TypingStats(now)
     this.aiSpeeds = aiWpm.map((wpm) => (wpm * 5) / 60000)
     this.now = now

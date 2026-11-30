@@ -1,4 +1,5 @@
 import { HIGHER_IS_BETTER, type Metric, type PlayResult } from '../game/stars'
+import type { ErrorMode } from '../game/typing'
 import { RANK_MIN_ACCURACY } from './leaderboard'
 
 export interface LevelRecord {
@@ -14,6 +15,8 @@ export interface Settings {
   sound: boolean
   /** Sound effect volume, 0–100. */
   volume?: number
+  /** How adventure and practice treat a wrong key; teaching and defense always use strict. */
+  errorMode?: ErrorMode
   /** Name shown on the leaderboard; falls back to the account name. */
   nickname?: string
 }

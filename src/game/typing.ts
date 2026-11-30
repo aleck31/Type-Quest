@@ -41,17 +41,27 @@ export class TypingStats {
 
 export type Hit = 'correct' | 'wrong'
 
+/**
+ * How a wrong key is handled: `strict` keeps the cursor until the right key arrives; `free` leaves the wrong character
+ * in the text and moves on, and Backspace steps back to fix it.
+ */
+export type ErrorMode = 'strict' | 'free'
+
 /** Progress through one piece of text, remembering which positions were mistyped on the way. */
 export class TextTrack {
   readonly text: string
+  readonly mode: ErrorMode
   index = 0
   /** Positions that took more than one attempt, with the first wrong key, shown as past errors. */
   readonly missed = new Map<number, string>()
-  /** The wrong key pressed at the current position, cleared once the right key arrives. */
+  /** Strict mode: the wrong key pressed at the current position, cleared once the right key arrives. */
   wrongKey: string | undefined
+  /** Free mode: wrong characters left in the text, by position, until Backspace removes them. */
+  readonly entered = new Map<number, string>()
 
-  constructor(text: string) {
+  constructor(text: string, mode: ErrorMode = 'strict') {
     this.text = text
+    this.mode = mode
   }
 
   get done(): boolean {
@@ -70,12 +80,22 @@ export class TextTrack {
     if (this.done) return undefined
     if (char !== this.target) {
       if (!this.missed.has(this.index)) this.missed.set(this.index, char)
-      this.wrongKey = char
+      if (this.mode === 'free') this.entered.set(this.index++, char)
+      else this.wrongKey = char
       return 'wrong'
     }
     this.wrongKey = undefined
+    this.entered.delete(this.index)
     this.index++
     return 'correct'
+  }
+
+  /** Free mode: steps back one character so it can be typed again. Returns whether anything moved. */
+  backspace(): boolean {
+    if (this.mode !== 'free' || this.index === 0) return false
+    this.index--
+    this.entered.delete(this.index)
+    return true
   }
 }
 
@@ -94,7 +114,8 @@ export function segments(track: TextTrack): TextSegment[] {
     else out.push(wrong === undefined ? { kind, text } : { kind, text, wrong })
   }
   for (let i = 0; i < track.index; i++) {
-    const wrong = track.missed.get(i)
+    // Free mode marks only the errors still in the text; strict mode keeps every past error marked.
+    const wrong = track.mode === 'free' ? track.entered.get(i) : track.missed.get(i)
     push(wrong === undefined ? 'typed' : 'mistyped', track.text[i], wrong)
   }
   if (!track.done) {

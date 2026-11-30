@@ -6,12 +6,13 @@ import { charFromEvent } from '../../game/keyboard'
 import { PassageSession } from '../../game/modes/passage'
 import type { PlayResult } from '../../game/stars'
 import TypedText from './TypedText.vue'
+import { errorMode } from './errorMode'
 
 const props = defineProps<{ level: AdventureLevel; kicker: string; clock: () => number; paused: boolean }>()
 const emit = defineEmits<{ finish: [result: PlayResult]; pause: [] }>()
 
 const params = props.level.params as { text: string; targetWpm: number }
-const session = new PassageSession(params.text, params.targetWpm, props.clock)
+const session = new PassageSession(params.text, params.targetWpm, props.clock, errorMode())
 const frame = ref(0)
 
 let raf = 0
@@ -57,6 +58,10 @@ const view = computed(() => {
 })
 
 function onKey(e: KeyboardEvent): boolean {
+  if (e.key === 'Backspace' && !props.paused) {
+    if (session.track.backspace()) frame.value++
+    return true
+  }
   const char = charFromEvent(e)
   if (char === null || props.paused) return false
   if (e.repeat) return true
@@ -121,7 +126,7 @@ defineExpose({ onKey })
     <strong>{{ view.pace ?? '起步中' }}</strong>
     <span>{{ view.ahead ? '保持准确率可拿 3 星' : `达到 ${params.targetWpm} WPM 可拿 2 星` }}</span>
   </div>
-  <div class="game-foot"><span>绿底为已打 · 下划线为当前 · 红框为错误</span><span><kbd>Esc</kbd> 暂停</span></div>
+  <div class="game-foot"><span>绿底为已打 · 下划线为当前 · 红框为错误{{ session.track.mode === 'free' ? ' · 打错可继续，按退格修正' : '' }}</span><span><kbd>Esc</kbd> 暂停</span></div>
 </template>
 
 <style scoped>

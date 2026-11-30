@@ -6,12 +6,13 @@ import { charFromEvent } from '../../game/keyboard'
 import { RaceSession } from '../../game/modes/race'
 import type { PlayResult } from '../../game/stars'
 import TypedText from './TypedText.vue'
+import { errorMode } from './errorMode'
 
 const props = defineProps<{ level: AdventureLevel; kicker: string; clock: () => number; paused: boolean }>()
 const emit = defineEmits<{ finish: [result: PlayResult]; pause: [] }>()
 
 const params = props.level.params as { text: string; ai: number[] }
-const race = new RaceSession(params.text, params.ai, props.clock)
+const race = new RaceSession(params.text, params.ai, props.clock, errorMode())
 const frame = ref(0)
 const RACE_METRES = 1000
 const CAR_CLASSES = ['player-car', 'ai-car-one', 'ai-car-two', 'ai-car-three']
@@ -61,6 +62,10 @@ const view = computed(() => {
 })
 
 function onKey(e: KeyboardEvent): boolean {
+  if (e.key === 'Backspace' && !props.paused) {
+    if (race.track.backspace()) frame.value++
+    return true
+  }
   const char = charFromEvent(e)
   if (char === null || props.paused) return false
   if (e.repeat) return true
@@ -107,7 +112,7 @@ defineExpose({ onKey })
     <div class="race-type-text" lang="en"><TypedText :track="race.track" :version="frame" /></div>
     <div class="race-input-footer">
       <span>准确率 <b>{{ view.accuracy }}%</b></span>
-      <span>按错时赛车停下，打对才能继续</span>
+      <span>{{ race.track.mode === 'free' ? '打错可继续，按退格修正' : '按错时赛车停下，打对才能继续' }}</span>
     </div>
   </section>
   <div class="game-foot"><span>争取第 1 名获得 3 星</span><span><kbd>Esc</kbd> 暂停</span></div>

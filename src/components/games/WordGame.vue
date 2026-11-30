@@ -7,12 +7,13 @@ import { WordsSession } from '../../game/modes/words'
 import type { PlayResult } from '../../game/stars'
 import { useTicker } from './useTicker'
 import TypedText from './TypedText.vue'
+import { errorMode } from './errorMode'
 
 const props = defineProps<{ level: AdventureLevel; kicker: string; clock: () => number; paused: boolean }>()
 const emit = defineEmits<{ finish: [result: PlayResult]; pause: [] }>()
 
 const params = props.level.params as { pools: string[]; count: number }
-const session = new WordsSession(wordsFor(params.pools, params.count, `${props.level.id}:${Math.random()}`), props.clock)
+const session = new WordsSession(wordsFor(params.pools, params.count, `${props.level.id}:${Math.random()}`), props.clock, errorMode())
 const version = ref(0)
 const tick = useTicker(500)
 
@@ -38,6 +39,10 @@ const view = computed(() => {
 })
 
 function onKey(e: KeyboardEvent): boolean {
+  if (e.key === 'Backspace' && !props.paused) {
+    if (session.track.backspace()) version.value++
+    return true
+  }
   const char = charFromEvent(e)
   if (char === null || props.paused) return false
   if (e.repeat) return true
@@ -96,5 +101,5 @@ defineExpose({ onKey })
       <span v-for="n in view.trail" :key="n" :class="{ 'trail-current': n === view.index }">{{ n + 1 }}</span>
     </div>
   </div>
-  <div class="game-foot"><span>打完自动进入下一个单词</span><span><kbd>Esc</kbd> 暂停</span></div>
+  <div class="game-foot"><span>打完自动进入下一个单词{{ session.mode === 'free' ? ' · 打错可继续，按退格修正' : '' }}</span><span><kbd>Esc</kbd> 暂停</span></div>
 </template>

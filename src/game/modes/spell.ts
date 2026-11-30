@@ -2,7 +2,7 @@
 // weaken it. If the round timer runs out, the opponent attacks instead and the next round begins.
 
 import type { PlayResult } from '../stars'
-import { TextTrack, TypingStats, type Clock, type Hit } from '../typing'
+import { TextTrack, TypingStats, type Clock, type ErrorMode, type Hit } from '../typing'
 
 const PLAYER_HP = 100
 const ENEMY_ATTACK = 34
@@ -38,14 +38,16 @@ export class SpellDuel {
   lastAttackAt = -Infinity
   finished = false
   private readonly now: Clock
+  private readonly mode: ErrorMode
 
-  constructor(params: SpellParams, now: Clock) {
+  constructor(params: SpellParams, now: Clock, mode: ErrorMode = 'strict') {
     this.params = params
     this.now = now
+    this.mode = mode
     this.stats = new TypingStats(now)
     this.maxEnemyHp = params.enemyHp
     this.enemyHp = params.enemyHp
-    this.track = new TextTrack(params.spells[0])
+    this.track = new TextTrack(params.spells[0], mode)
     this.roundStartedAt = now()
   }
 
@@ -99,7 +101,7 @@ export class SpellDuel {
 
   private nextRound(): void {
     this.round++
-    this.track = new TextTrack(this.params.spells[this.round % this.params.spells.length])
+    this.track = new TextTrack(this.params.spells[this.round % this.params.spells.length], this.mode)
     this.roundStartedAt = this.now()
   }
 

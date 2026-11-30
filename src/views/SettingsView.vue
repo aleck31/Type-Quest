@@ -30,6 +30,10 @@ const sound = computed({
     if (on) play('word')
   },
 })
+const errorMode = computed({
+  get: () => progress.value.settings.errorMode ?? 'strict',
+  set: (mode: 'strict' | 'free') => updateSettings({ errorMode: mode }),
+})
 const volume = computed({
   get: () => progress.value.settings.volume ?? 70,
   set: (v: number) => updateSettings({ volume: v }),
@@ -88,6 +92,24 @@ const SYNC_TEXT = { local: '进度存在本机', syncing: '正在同步…', syn
         </span>
       </label>
     </section>
+    <section id="settings-typing" class="settings-group">
+      <h2>打字</h2>
+      <div class="setting-row error-mode-row" role="radiogroup" aria-label="打错字时">
+        <span><strong>打错字时</strong><small>用于冒险和自由练习；教学课程、定级测验和植物防御始终按对才前进</small></span>
+        <span class="error-mode-options">
+          <label :class="{ active: errorMode === 'strict' }">
+            <input v-model="errorMode" type="radio" name="error-mode" value="strict" />
+            <strong>按对才前进</strong>
+            <small>停在原处，按对才继续</small>
+          </label>
+          <label :class="{ active: errorMode === 'free' }">
+            <input v-model="errorMode" type="radio" name="error-mode" value="free" />
+            <strong>可以打错继续</strong>
+            <small>错字留在文中，退格修正</small>
+          </label>
+        </span>
+      </div>
+    </section>
     <section id="settings-account" class="settings-group">
       <h2>账号</h2>
       <template v-if="account">
@@ -126,6 +148,39 @@ const SYNC_TEXT = { local: '进度存在本机', syncing: '正在同步…', syn
 .nickname-control .button {
   flex-shrink: 0;
   white-space: nowrap;
+}
+.error-mode-row {
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+}
+.error-mode-options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.error-mode-options label {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 9rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #a9ad9b;
+  border-radius: 0.6rem;
+  background: #fffdf5;
+  cursor: pointer;
+}
+.error-mode-options label.active {
+  border-color: var(--blue);
+  background: #dce9f4;
+}
+.error-mode-options label:has(input:focus-visible) {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.error-mode-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 .logout-link {
   border: 0;

@@ -36,3 +36,32 @@ describe('segments', () => {
     ])
   })
 })
+
+describe('TextTrack in free mode', () => {
+  it('leaves a wrong character in place, moves on, and lets Backspace fix it', () => {
+    const track = new TextTrack('cat', 'free')
+    expect(track.press('x')).toBe('wrong')
+    expect(track.index).toBe(1)
+    expect(segments(track)[0]).toEqual({ kind: 'mistyped', text: 'c', wrong: 'x' })
+    expect(track.backspace()).toBe(true)
+    track.press('c')
+    expect(segments(track)[0]).toEqual({ kind: 'typed', text: 'c' })
+    // The corrected miss still counts as a mistake.
+    expect(track.mistakes).toBe(1)
+  })
+
+  it('finishes with uncorrected errors left in the text', () => {
+    const track = new TextTrack('ab', 'free')
+    track.press('a')
+    track.press('x')
+    expect(track.done).toBe(true)
+    expect(track.entered.size).toBe(1)
+  })
+
+  it('ignores Backspace in strict mode', () => {
+    const track = new TextTrack('ab')
+    track.press('a')
+    expect(track.backspace()).toBe(false)
+    expect(track.index).toBe(1)
+  })
+})
