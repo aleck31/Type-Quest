@@ -25,6 +25,8 @@ const bestWpm = computed(() =>
 const CARD = { plant: 'plant-card', magic: 'magic-card', race: 'race-card' } as Record<string, string>
 const EMBLEM = { plant: 'mode-defense', magic: 'mode-spell', race: 'mode-race' } as Record<string, string>
 const STAGE = { plant: 'plant-stage', magic: 'magic-stage', race: 'race-stage' } as Record<string, string>
+// Each thumbnail frames its scene's subject (greenhouse, castle, the curve with the car) at the thumbnail's 8:5 shape.
+const THUMB_VIEW = { plant: '500 70 560 350', magic: '450 10 600 375', race: '400 30 750 470' } as Record<string, string>
 
 function chip(i: number): string {
   const s = statuses.value[i]
@@ -112,7 +114,7 @@ useKeyHandler((e) => {
     <div class="realm-switcher" role="group" aria-label="切换冒险世界">
       <label v-for="(w, i) in worlds" :key="w.id" :for="`realm-${w.id}`">
         <div class="realm-thumb">
-          <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use :href="`#${STAGE[w.id]}`" /></svg>
+          <svg :viewBox="THUMB_VIEW[w.id]" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use :href="`#${STAGE[w.id]}`" width="1200" height="640" /></svg>
           <svg class="realm-emblem" viewBox="0 0 96 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use :href="`#${EMBLEM[w.id]}`" /></svg>
         </div>
         <span class="realm-name">{{ w.name }}</span>
