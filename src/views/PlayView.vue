@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isBackKey } from '../ui/back'
 import { play as sound } from '../audio/sfx'
 import { computed, nextTick, ref, shallowRef, watch, type Component } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
@@ -195,7 +196,7 @@ useKeyHandler((e) => {
       zone.value = keyZones[Number(e.key) - 1].id
       return true
     }
-    if (e.key === 'Escape') router.push(entry.value!.back.to)
+    if (isBackKey(e)) router.push(entry.value!.back.to)
     else if (e.key === ' ' || e.key === 'Enter') start()
     else return false
     return true
@@ -203,7 +204,7 @@ useKeyHandler((e) => {
   if (stage.value === 'result') {
     if (e.key === 'Enter') goNext()
     else if (e.key.toLowerCase() === 'r') start()
-    else if (e.key === 'Escape') router.push(entry.value!.back.to)
+    else if (isBackKey(e)) router.push(entry.value!.back.to)
     else return false
     return true
   }
@@ -311,10 +312,10 @@ const bestText = computed(() => {
           <div class="ready-summary">
             <div>目标<strong>{{ entry.readyGoal }}</strong></div>
             <div>玩法<strong>{{ MODE_NAMES[entry.mode] }}</strong></div>
-            <div>暂停<strong>Esc</strong></div>
+            <div>游戏中暂停<strong>Esc</strong></div>
           </div>
           <button class="ready-prompt" type="button" @click="start">按 <kbd>空格</kbd> 开始 <span class="muted">或 Enter</span></button>
-          <RouterLink class="text-link" :to="entry.back.to">{{ entry.world ? '返回世界挑关' : '返回自由练习' }}<kbd>Esc</kbd></RouterLink>
+          <RouterLink class="text-link" :to="entry.back.to">{{ entry.world ? '返回世界挑关' : '返回自由练习' }}<kbd>Q</kbd></RouterLink>
         </section>
       </div>
     </div>
@@ -334,7 +335,7 @@ const bestText = computed(() => {
 
     <template v-else-if="stage === 'result' && result">
       <RouterLink class="back-link" :to="entry.back.to">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回{{ entry.back.label }}<kbd>Esc</kbd>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回{{ entry.back.label }}<kbd>Q</kbd>
       </RouterLink>
       <div class="result-layout">
         <section class="result-summary panel">
@@ -386,7 +387,7 @@ const bestText = computed(() => {
             <button class="button" :class="{ secondary: next }" type="button" @click="start">再玩一次<kbd>{{ practice ? 'Enter' : 'R' }}</kbd></button>
           </div>
           <div class="result-return">
-            <RouterLink class="text-link" :to="entry.back.to">返回{{ entry.back.label }}<kbd>Esc</kbd></RouterLink>
+            <RouterLink class="text-link" :to="entry.back.to">返回{{ entry.back.label }}<kbd>Q</kbd></RouterLink>
           </div>
         </section>
       </div>

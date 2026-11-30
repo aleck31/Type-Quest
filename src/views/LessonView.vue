@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isBackKey } from '../ui/back'
 import { play as sound } from '../audio/sfx'
 import { computed, onUnmounted, ref, shallowRef, triggerRef, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
@@ -100,7 +101,7 @@ useKeyHandler((e) => {
   if (result.value) {
     if (e.key === 'Enter') goNext()
     else if (e.key.toLowerCase() === 'r') start()
-    else if (e.key === 'Escape') router.push('/teaching')
+    else if (isBackKey(e)) router.push('/teaching')
     else return false
     return true
   }
@@ -271,7 +272,7 @@ const isRecord = computed(() => {
 
     <template v-else>
       <RouterLink class="back-link" to="/teaching">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回教学<kbd>Esc</kbd>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回教学<kbd>Q</kbd>
       </RouterLink>
       <div class="result-layout">
         <section class="result-summary panel">
@@ -322,7 +323,7 @@ const isRecord = computed(() => {
             <button class="button secondary" type="button" @click="start">再练一次<kbd>R</kbd></button>
           </div>
           <div class="result-return">
-            <RouterLink class="text-link" to="/teaching">返回教学<kbd>Esc</kbd></RouterLink>
+            <RouterLink class="text-link" to="/teaching">返回教学<kbd>Q</kbd></RouterLink>
           </div>
         </section>
       </div>

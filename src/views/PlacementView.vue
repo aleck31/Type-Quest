@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isBackKey } from '../ui/back'
 import { play } from '../audio/sfx'
 import { computed, onUnmounted, ref, shallowRef } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
@@ -62,7 +63,7 @@ function goRecommended() {
 
 useKeyHandler((e) => {
   if (stage.value === 'ready') {
-    if (e.key === 'Escape') router.push('/teaching')
+    if (isBackKey(e)) router.push('/teaching')
     else if (e.key === ' ' || e.key === 'Enter') start()
     else return false
     return true
@@ -70,7 +71,7 @@ useKeyHandler((e) => {
   if (stage.value === 'result') {
     if (e.key === 'Enter') goRecommended()
     else if (e.key.toLowerCase() === 'r') start()
-    else if (e.key === 'Escape') router.push('/teaching')
+    else if (isBackKey(e)) router.push('/teaching')
     else return false
     return true
   }
@@ -131,10 +132,10 @@ const unitRows = computed(() => {
         <div class="ready-summary">
           <div>时长<strong>1 分钟</strong></div>
           <div>看重<strong>准确率</strong></div>
-          <div>放弃<strong>Esc</strong></div>
+          <div>测验中放弃<strong>Esc</strong></div>
         </div>
         <button class="ready-prompt" type="button" @click="start">按 <kbd>空格</kbd> 开始 <span class="muted">第一个按键开始计时</span></button>
-        <RouterLink class="text-link" to="/teaching">跳过测验，返回课程<kbd>Esc</kbd></RouterLink>
+        <RouterLink class="text-link" to="/teaching">跳过测验，返回课程<kbd>Q</kbd></RouterLink>
       </section>
     </div>
   </div>
@@ -175,7 +176,7 @@ const unitRows = computed(() => {
 
   <template v-else-if="stage === 'result' && outcome">
     <RouterLink class="back-link" to="/teaching">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回教学<kbd>Esc</kbd>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回教学<kbd>Q</kbd>
     </RouterLink>
     <div class="result-layout">
       <section class="result-summary panel">
@@ -216,7 +217,7 @@ const unitRows = computed(() => {
           <button class="button secondary" type="button" @click="start">重新测验<kbd>R</kbd></button>
         </div>
         <div class="result-return">
-          <RouterLink class="text-link" to="/teaching">返回教学<kbd>Esc</kbd></RouterLink>
+          <RouterLink class="text-link" to="/teaching">返回教学<kbd>Q</kbd></RouterLink>
         </div>
       </section>
     </div>

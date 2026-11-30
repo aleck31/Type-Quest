@@ -5,7 +5,7 @@ import { useAccount } from '../account/auth'
 import { play } from '../audio/sfx'
 import { useProgress } from '../progress/useProgress'
 import { useKeyHandler } from '../game/input'
-import { goBack } from '../ui/back'
+import { goBack, isBackKey } from '../ui/back'
 import { useScreen } from '../ui/screen'
 
 useScreen(() => ({ screen: 'extension-screen', main: 'lobby-shell settings-shell' }))
@@ -13,12 +13,16 @@ useScreen(() => ({ screen: 'extension-screen', main: 'lobby-shell settings-shell
 const { account, signIn, signOut } = useAccount()
 const router = useRouter()
 
-// Esc leaves the page, except while typing the nickname, where it only leaves the field.
+// Q or Esc leaves the page; while typing the nickname, Q is a letter and Esc only leaves the field.
 useKeyHandler((e) => {
-  if (e.key !== 'Escape') return false
   const target = e.target as HTMLElement | null
-  if (target?.tagName === 'INPUT') target.blur()
-  else goBack(router)
+  if (target?.tagName === 'INPUT' && target.getAttribute('type') === 'text') {
+    if (e.key !== 'Escape') return false
+    target.blur()
+    return true
+  }
+  if (!isBackKey(e)) return false
+  goBack(router)
   return true
 })
 const { progress, displayName, syncState, setNickname, updateSettings } = useProgress()
@@ -66,7 +70,7 @@ const SYNC_TEXT = { local: '进度存在本机', syncing: '正在同步…', syn
   <svg class="scene-background" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#training-stage" /></svg>
   <div class="lobby-title">
     <div>
-      <span class="lobby-label">调整你的训练方式 · <kbd>Esc</kbd> 返回</span>
+      <span class="lobby-label">调整你的训练方式 · <kbd>Q</kbd> 返回</span>
       <h1>设置</h1>
     </div>
     <span v-if="saved" class="settings-saved" role="status">

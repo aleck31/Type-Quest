@@ -7,7 +7,7 @@ import type { Mode } from '../content/types'
 import { loadBoard, type Board } from '../progress/cloud'
 import { RANK_MIN_ACCURACY, weekRange } from '../progress/leaderboard'
 import { useKeyHandler } from '../game/input'
-import { goBack } from '../ui/back'
+import { goBack, isBackKey } from '../ui/back'
 import { useScreen } from '../ui/screen'
 
 useScreen(() => ({ screen: 'extension-screen', main: 'lobby-shell leaderboard-shell' }))
@@ -40,7 +40,7 @@ useKeyHandler((e) => {
   const i = practiceModes.findIndex((m) => m.mode === mode.value)
   if (e.key === 'ArrowLeft') mode.value = practiceModes[(i + practiceModes.length - 1) % practiceModes.length].mode
   else if (e.key === 'ArrowRight') mode.value = practiceModes[(i + 1) % practiceModes.length].mode
-  else if (e.key === 'Escape') goBack(router)
+  else if (isBackKey(e)) goBack(router)
   else return false
   return true
 })
@@ -91,7 +91,7 @@ function when(iso: string): string {
     </div>
     <div class="leaderboard-toolbar">
       <span>全部玩家 · 冒险与自由练习都计入</span>
-      <span>按速度排名 · 准确率 ≥ {{ RANK_MIN_ACCURACY }}% · <kbd>←</kbd><kbd>→</kbd> 切换玩法 · <kbd>Esc</kbd> 返回</span>
+      <span>按速度排名 · 准确率 ≥ {{ RANK_MIN_ACCURACY }}% · <kbd>←</kbd><kbd>→</kbd> 切换玩法 · <kbd>Q</kbd> 返回</span>
     </div>
 
     <div v-if="!ready" class="leaderboard-empty">正在确认登录状态…</div>

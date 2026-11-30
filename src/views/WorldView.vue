@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isBackKey } from '../ui/back'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import StarStrip from '../components/StarStrip.vue'
@@ -78,7 +79,7 @@ function play() {
 
 useKeyHandler((e) => {
   if (e.key === ' ' || e.key === 'Enter') play()
-  else if (e.key === 'Escape') router.push('/adventure')
+  else if (isBackKey(e)) router.push('/adventure')
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') select(Math.max(0, selected.value - 1))
   else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') select(Math.min(9, selected.value + 1))
   else return false
@@ -95,7 +96,7 @@ useKeyHandler((e) => {
       <use :href="`#${world.id}-poster`" width="1200" height="640" />
     </svg>
     <RouterLink class="back-link" to="/adventure">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回冒险<kbd>Esc</kbd>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back" /></svg>返回冒险<kbd>Q</kbd>
     </RouterLink>
     <div class="world-banner panel">
       <div class="world-banner-info">

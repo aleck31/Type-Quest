@@ -19,12 +19,12 @@ test('every screen can be entered and left with the keyboard alone', async ({ pa
   await page.goto('/adventure')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/adventure\/plant\/plant-01$/)
-  await page.keyboard.press('Escape')
+  await page.keyboard.press('q')
   await expect(page).toHaveURL(/\/adventure\/plant$/)
   await page.keyboard.press('Escape')
   await expect(page).toHaveURL(/\/adventure$/)
 
-  // In play, Esc pauses and Q leaves.
+  // Q goes back everywhere; in play Esc pauses and Q leaves from the pause menu.
   await page.goto('/adventure/plant/plant-01')
   await expect(page.locator('.ready-shell')).toBeVisible()
   await page.keyboard.press('Space')
