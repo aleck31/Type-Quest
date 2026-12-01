@@ -24,6 +24,9 @@ const ART: Record<Mode, string> = {
   race: 'mode-race',
 }
 
+// The training ground is drawn at 1200×360, the world stages at 1200×640; each fills the card in its own frame.
+const sceneHeight = (stage: string) => (stage === 'training-stage' ? 360 : 640)
+
 function best(mode: Mode): string {
   const b = progress.value.levels[practiceId(mode)]?.best
   if (!b) return '还没有成绩'
@@ -41,7 +44,9 @@ function best(mode: Mode): string {
   <div class="practice-grid">
     <RouterLink v-for="m in practiceModes" :key="m.mode" class="practice-mode" :class="m.card" :to="`/practice/${m.mode}`" :aria-label="m.name">
       <div class="practice-thumbnail">
-        <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use :href="`#${m.stage}`" /></svg>
+        <svg :viewBox="`0 0 1200 ${sceneHeight(m.stage)}`" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <use :href="`#${m.stage}`" width="1200" :height="sceneHeight(m.stage)" />
+        </svg>
         <span class="practice-world">{{ m.section }}</span>
         <svg class="mode-emblem" viewBox="0 0 96 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use :href="`#${ART[m.mode]}`" /></svg>
       </div>
