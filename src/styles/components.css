@@ -718,6 +718,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   z-index: 4;
 }
 .realm-switcher label {
+  container-type: inline-size;
   position: relative;
   min-width: 0;
   overflow: hidden;
@@ -730,23 +731,21 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 .realm-thumb {
   position: relative;
-  aspect-ratio: 1 / 1;
+  /* Narrow screens: the whole card, name and progress included, comes out about square. */
+  height: calc(100cqw - 3rem);
   background: #53677e;
   border-bottom: 1px solid #496479;
 }
 /* Adventure stage height. Below 1280px the level panels sit outside the stage, so it is only as tall as the world card,
    a band of scene and the switcher; from 1280px it fills the window and also holds the panels. */
 .adventure-screen .world-grid {
-  height: calc(26rem + 33.3vw);
+  height: calc(23rem + 33.3vw);
 }
 @media (min-width: 768px) {
   .adventure-screen .world-grid {
     height: calc(30rem + 8vw);
   }
-  /* Each card is a size container so its thumbnail keeps about a 2.5:1 shape. */
-  .adventure-screen .realm-switcher label {
-    container-type: inline-size;
-  }
+  /* Wider cards keep their thumbnails about 2.5:1. */
   .adventure-screen .realm-thumb {
     aspect-ratio: auto;
     height: clamp(4.5rem, 40cqw, 9rem);

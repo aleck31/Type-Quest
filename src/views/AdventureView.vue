@@ -27,8 +27,8 @@ const EMBLEM = { plant: 'mode-defense', magic: 'mode-spell', race: 'mode-race' }
 const STAGE = { plant: 'plant-stage', magic: 'magic-stage', race: 'race-stage' } as Record<string, string>
 // Thumbnails are wide bands across each scene, placed on its subject: the greenhouse, the castle, the curve with the car.
 const THUMB_VIEW = { plant: '0 60 1200 400', magic: '0 0 1200 400', race: '0 20 1200 400' } as Record<string, string>
-// Narrow screens show near-square thumbnails, so they crop around the subject instead of the scene's middle.
-const THUMB_VIEW_NARROW = { plant: '520 70 500 450', magic: '470 10 500 450', race: '420 30 560 450' } as Record<string, string>
+// Narrow screens show compact thumbnails, so they crop around the subject instead of the scene's middle.
+const THUMB_VIEW_NARROW = { plant: '470 50 600 430', magic: '420 0 600 430', race: '420 20 680 485' } as Record<string, string>
 
 function chip(i: number): string {
   const s = statuses.value[i]
