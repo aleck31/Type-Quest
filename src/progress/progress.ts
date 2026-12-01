@@ -17,6 +17,8 @@ export interface Settings {
   volume?: number
   /** How adventure and practice treat a wrong key; teaching and defense always use strict. */
   errorMode?: ErrorMode
+  /** Shows the on-screen keyboard and the hand diagram in lessons and key practice; on unless turned off. */
+  keyboardHints?: boolean
   /** Name shown on the leaderboard; falls back to the account name. */
   nickname?: string
 }

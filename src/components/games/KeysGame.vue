@@ -10,6 +10,7 @@ import type { PlayResult } from '../../game/stars'
 import HandsGuide from '../HandsGuide.vue'
 import ScreenKeyboard from '../ScreenKeyboard.vue'
 import { useTicker } from './useTicker'
+import { useProgress } from '../../progress/useProgress'
 
 const props = defineProps<{ level: AdventureLevel; kicker: string; clock: () => number; paused: boolean }>()
 const emit = defineEmits<{ finish: [result: PlayResult]; pause: [] }>()
@@ -20,6 +21,7 @@ const version = ref(0)
 const feedback = ref<PressOutcome | null>(null)
 const tick = useTicker(500)
 const learned = new Set([...zone.known, ...zone.lesson.keys])
+const hints = useProgress().progress.value.settings.keyboardHints !== false
 
 const label = (c: string) => (c === ' ' ? '空格' : /[a-z]/.test(c) ? c.toUpperCase() : c)
 
@@ -108,7 +110,7 @@ defineExpose({ onKey })
     </div>
   </div>
 
-  <section class="lesson-workspace panel">
+  <section class="lesson-workspace panel" :class="{ 'no-hints': !hints }">
     <aside class="lesson-route">
       <h3>本次练习</h3>
       <ol>
@@ -128,14 +130,14 @@ defineExpose({ onKey })
         </div>
       </div>
     </div>
-    <aside class="hand-guide">
+    <aside v-if="hints" class="hand-guide">
       <HandsGuide :hand="view.key?.key.finger === 'thumb' ? undefined : view.key?.key.hand" :finger="view.key?.key.finger" />
       <div>
         <strong>{{ view.finger }}</strong>
         <p>{{ view.shiftHint || (view.target ? `按 ${label(view.target)}` : '') }}</p>
       </div>
     </aside>
-    <div class="lesson-input-area">
+    <div v-if="hints" class="lesson-input-area">
       <div class="keyboard-training">
         <ScreenKeyboard :learned="learned" :target="view.target" :wrong="error && feedback?.kind === 'wrong' ? feedback.actual : undefined" legend />
       </div>

@@ -38,6 +38,10 @@ const errorMode = computed({
   get: () => progress.value.settings.errorMode ?? 'strict',
   set: (mode: 'strict' | 'free') => updateSettings({ errorMode: mode }),
 })
+const keyboardHints = computed({
+  get: () => progress.value.settings.keyboardHints !== false,
+  set: (on: boolean) => updateSettings({ keyboardHints: on }),
+})
 const volume = computed({
   get: () => progress.value.settings.volume ?? 70,
   set: (v: number) => updateSettings({ volume: v }),
@@ -93,6 +97,17 @@ const SYNC_TEXT = { local: '进度存在本机', syncing: '正在同步…', syn
         <span class="volume-control">
           <input id="setting-volume" v-model.number="volume" type="range" min="0" max="100" step="10" aria-label="音效音量" :disabled="!sound" @change="play('word')" />
           <output for="setting-volume">{{ volume }}%</output>
+        </span>
+      </label>
+    </section>
+    <section id="settings-display" class="settings-group">
+      <h2>显示</h2>
+      <label class="setting-row" for="setting-keyboard">
+        <span><strong>键盘提示</strong><small>教学课程和键位练习里显示屏幕键盘与手指示意图；关掉后只保留目标键和按错提示</small></span>
+        <span class="toggle-control">
+          <input id="setting-keyboard" v-model="keyboardHints" type="checkbox" />
+          <span class="toggle-rail" />
+          <span class="toggle-state"><span class="toggle-on">已开启</span><span class="toggle-off">已关闭</span></span>
         </span>
       </label>
     </section>

@@ -20,6 +20,7 @@ import { useProgress } from '../progress/useProgress'
 const route = useRoute()
 const router = useRouter()
 const { progress, record } = useProgress()
+const hints = computed(() => progress.value.settings.keyboardHints !== false)
 
 const lesson = computed(() => lessonById(String(route.params.lessonId)))
 
@@ -235,7 +236,7 @@ const isRecord = computed(() => {
         </div>
       </div>
 
-      <section class="lesson-workspace panel">
+      <section class="lesson-workspace panel" :class="{ 'no-hints': !hints }">
         <aside class="lesson-route">
           <h3>本课路线</h3>
           <ol>
@@ -255,14 +256,14 @@ const isRecord = computed(() => {
             </div>
           </div>
         </div>
-        <aside class="hand-guide">
+        <aside v-if="hints" class="hand-guide">
           <HandsGuide :hand="targetKey?.key.finger === 'thumb' ? undefined : targetKey?.key.hand" :finger="targetKey?.key.finger" />
           <div>
             <strong>{{ finger }}</strong>
             <p>{{ shiftHint || (target ? `按 ${label(target)}` : '') }}</p>
           </div>
         </aside>
-        <div class="lesson-input-area">
+        <div v-if="hints" class="lesson-input-area">
           <div class="keyboard-training">
             <ScreenKeyboard :learned="learned" :target="target" :wrong="error && feedback?.kind === 'wrong' ? feedback.actual : undefined" legend />
           </div>
