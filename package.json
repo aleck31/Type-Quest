@@ -1,7 +1,7 @@
 {
   "name": "typequest",
   "private": true,
-  "version": "3.0.0-dev",
+  "version": "3.0.0",
   "description": "TypeQuest · 打字大冒险",
   "type": "module",
   "engines": {
