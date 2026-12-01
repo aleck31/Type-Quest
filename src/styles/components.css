@@ -740,9 +740,19 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .adventure-screen .world-grid {
     height: max(42rem, 100vh - 8.5rem);
   }
+  /* Each card is a size container so its thumbnail keeps about a 2.5:1 shape, limited by the height left above. */
+  .adventure-screen .realm-switcher label {
+    container-type: inline-size;
+  }
   .adventure-screen .realm-thumb {
     aspect-ratio: auto;
-    height: clamp(4.5rem, max(42rem, 100vh - 8.5rem) - 38rem, 9rem);
+    height: clamp(4.5rem, min(max(42rem, 100vh - 8.5rem) - 38rem, 40cqw), 16rem);
+  }
+}
+/* Below 1280px the level panels sit above the stage, so only the world card at its top limits the thumbnails. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .adventure-screen .realm-thumb {
+    height: clamp(4.5rem, 40cqw, 9rem);
   }
 }
 .realm-thumb > svg:not(.realm-emblem) {
