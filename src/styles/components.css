@@ -734,25 +734,31 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   background: #53677e;
   border-bottom: 1px solid #496479;
 }
-/* The adventure stage fills the window height; the selector thumbnails take the extra height so the scenes show their
-   subject instead of a thin strip, while staying clear of the current-level panel above them. */
+/* Adventure stage height. Below 1280px the level panels sit outside the stage, so it is only as tall as the world card,
+   a band of scene and the switcher; from 1280px it fills the window and also holds the panels. */
+.adventure-screen .world-grid {
+  height: calc(26rem + 33.3vw);
+}
 @media (min-width: 768px) {
   .adventure-screen .world-grid {
-    height: max(42rem, 100vh - 8.5rem);
+    height: calc(30rem + 8vw);
   }
-  /* Each card is a size container so its thumbnail keeps about a 2.5:1 shape, limited by the height left above. */
+  /* Each card is a size container so its thumbnail keeps about a 2.5:1 shape. */
   .adventure-screen .realm-switcher label {
     container-type: inline-size;
   }
   .adventure-screen .realm-thumb {
     aspect-ratio: auto;
-    height: clamp(4.5rem, min(max(42rem, 100vh - 8.5rem) - 38rem, 40cqw), 16rem);
+    height: clamp(4.5rem, 40cqw, 9rem);
   }
 }
-/* Below 1280px the level panels sit above the stage, so only the world card at its top limits the thumbnails. */
-@media (min-width: 768px) and (max-width: 1279px) {
+@media (min-width: 1280px) {
+  .adventure-screen .world-grid {
+    height: max(42rem, 100vh - 8.5rem);
+  }
+  /* Here the thumbnails also give way to the panels above them on short windows. */
   .adventure-screen .realm-thumb {
-    height: clamp(4.5rem, 40cqw, 9rem);
+    height: clamp(4.5rem, min(max(42rem, 100vh - 8.5rem) - 38rem, 40cqw), 16rem);
   }
 }
 .realm-thumb > svg:not(.realm-emblem) {
