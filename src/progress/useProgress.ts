@@ -72,6 +72,14 @@ function updateSettings(change: Partial<Settings>): void {
 /** The name shown on the leaderboard: the player's nickname, else their account name. */
 const displayName = computed(() => progress.value.settings.nickname || current.value?.name || '')
 
+/** How the header and settings describe where the signed-in player's progress stands. */
+export const SAVE_STATUS: Record<'local' | 'syncing' | 'synced' | 'offline', string> = {
+  local: '进度存在本机',
+  syncing: '正在保存…',
+  synced: '进度已保存',
+  offline: '暂未保存，已存本机',
+}
+
 export function useProgress() {
   return {
     displayName,

@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAccount } from '../account/auth'
 import { play } from '../audio/sfx'
-import { useProgress } from '../progress/useProgress'
+import { SAVE_STATUS, useProgress } from '../progress/useProgress'
 import { useKeyHandler } from '../game/input'
 import { goBack, isBackKey } from '../ui/back'
 import { useScreen } from '../ui/screen'
@@ -67,7 +67,6 @@ function save() {
   window.setTimeout(() => (saved.value = false), 2000)
 }
 
-const SYNC_TEXT = { local: '进度存在本机', syncing: '正在同步…', synced: '进度已同步', offline: '暂未同步，已存本机' }
 </script>
 
 <template>
@@ -135,7 +134,7 @@ const SYNC_TEXT = { local: '进度存在本机', syncing: '正在同步…', syn
         <div class="setting-row">
           <div class="settings-identity">
             <span class="ranking-avatar own-avatar">{{ displayName.slice(0, 1) }}</span>
-            <span><strong>{{ account.name }}</strong><small>已登录 · {{ SYNC_TEXT[syncState] }}</small></span>
+            <span><strong>{{ account.name }}</strong><small>已登录 · {{ SAVE_STATUS[syncState] }}</small></span>
           </div>
           <button class="logout-link" type="button" @click="signOut()">退出登录</button>
         </div>

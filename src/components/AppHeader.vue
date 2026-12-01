@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { requireSignIn, useAccount } from '../account/auth'
 import { levelFor, rankFor, streak, totalXp } from '../progress/growth'
-import { useProgress } from '../progress/useProgress'
+import { SAVE_STATUS, useProgress } from '../progress/useProgress'
 
 const { progress, totalStars, syncState, displayName } = useProgress()
 const level = computed(() => levelFor(totalXp(progress.value)))
@@ -16,7 +16,7 @@ const { account, signIn } = useAccount()
 
 const status = computed(() => {
   if (!account.value) return requireSignIn ? '请先登录' : '进度存在本机'
-  return { local: '进度存在本机', syncing: '正在同步…', synced: '进度已同步', offline: '暂未同步，已存本机' }[syncState.value]
+  return SAVE_STATUS[syncState.value]
 })
 
 const sections = [
