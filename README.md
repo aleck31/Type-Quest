@@ -4,6 +4,20 @@
 
 > 当前版本 v3.0.0，更新记录见 `docs/CHANGELOG.md`。v2（`v2.4.1`，Python + 原生 JS）保留在 `v2` 分支。
 
+## 界面
+
+冒险首页：三个世界与当前关卡
+
+![冒险首页](docs/images/adventure.png)
+
+植物防御：打出僵尸头顶的单词击退它们
+
+![植物防御](docs/images/defense.png)
+
+教学课：目标键、屏幕键盘与手指提示
+
+![教学课](docs/images/lesson.png)
+
 ## 开发
 
 需要 Node.js 24+，推荐 26 LTS。前端读取 `amplify_outputs.json` 里的登录与数据接口配置：首次开发先按 `docs/DEPLOYMENT.md` 设好环境变量，用 `npx ampx sandbox` 部署个人后端并生成这个文件。
